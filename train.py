@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args()
+    if args.epochs < 1 or args.batch_size < 1:
+        parser.error("Epochs and batch size must be positive")
     if args.output.exists():
         parser.error("Choose a new output directory to keep previous model runs")
     import tensorflow as tf
@@ -39,21 +41,10 @@ def main():
     ], verbose=2)
     model.save(args.output / "model.keras")
     float_metrics = model.evaluate(xv, yv, verbose=0, return_dict=True)
-    calibration = x[:min(100, len(x))]
-
-    class Export(tf.Module):
-        def __init__(self):
-            super().__init__()
-            self.network = model
-
-        @tf.function(input_signature=[tf.TensorSpec([1, config["image_size"], config["image_size"], config["sequence_frames"]], tf.float32)])
-        def serve(self, inputs):
-            return {"scores": self.network(inputs, training=False)}
-
-    module = Export()
-    saved = args.output / "saved_model"
-    tf.saved_model.save(module, str(saved), signatures={"serving_default": module.serve})
-    converter = tf.lite.TFLiteConverter.from_saved_model(str(saved))
+    calibration = x[np.random.default_rng(config["seed"]).permutation(len(x))[:100]]
+    # The direct Keras export freezes variables correctly with Keras 3.
+    # A hand-written tf.Module wrapper left READ_VARIABLE nodes during calibration.
+    converter = tf.lite.TFLiteConverter.from_keras_model(model)
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
     converter.representative_dataset = lambda: ([sample[None].astype(np.float32)] for sample in calibration)
     converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
