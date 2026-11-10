@@ -1,0 +1,3 @@
+path,label,speaker,session,fps
+../data/external/hello_attempt.mp4,hello,speaker01,day1,
+../data/external/other_attempt_frames,other,speaker01,day1,30

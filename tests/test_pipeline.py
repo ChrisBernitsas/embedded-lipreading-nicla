@@ -1,0 +1,124 @@
+import csv
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pytest
+
+from collect import save_attempt
+from lipread.common import MouthCropper, load_config, natural_key, sample_indices, stack_sequence
+from lipread.dataset import process_record, records_from_csv, records_from_raw, split_records
+from lipread.modeling import TriggerGate, dequantize_output, quantize_input
+
+
+def test_temporal_sampling_preserves_duration_and_order():
+    config = load_config()
+    times = np.arange(61) / 30
+    selected = sample_indices(times, config)
+    assert len(selected) == 16
+    assert selected[0] == 0 and selected[-1] in (56, 57)
+    assert np.all(np.diff(selected) > 0)
+    assert np.array_equal(selected, sample_indices(times + 100, config, window_start=100))
+
+
+@pytest.mark.parametrize("times", [np.arange(20)/30, [0, .1, .1, .2], [0, .1, float('nan')]])
+def test_bad_recording_timestamps_rejected(times):
+    with pytest.raises(ValueError):
+        sample_indices(times, load_config())
+
+
+def test_missing_frames_rejected():
+    times = np.concatenate([np.arange(10)/30, np.arange(30, 61)/30])
+    with pytest.raises(ValueError, match="gap|distinct"):
+        sample_indices(times, load_config())
+
+
+def test_channel_order_is_time_order():
+    frames = np.stack([np.full((48, 48), i, np.uint8) for i in range(16)])
+    x = stack_sequence(frames)
+    assert x.shape == (48, 48, 16)
+    np.testing.assert_allclose(x[0, 0], np.arange(16)/255, rtol=1e-6)
+
+
+def example_records():
+    return [{"attempt_id": f"{speaker}-{session}-{label}-{i}", "speaker": speaker,
+             "session": session, "label": label}
+            for speaker in ["a", "b", "c", "d", "e"] for session in ["one", "two"]
+            for label in ["hello", "other"] for i in range(5)]
+
+
+@pytest.mark.parametrize("mode", ["session", "speaker", "attempt"])
+def test_no_split_leakage_and_complete_class_coverage(mode):
+    records = split_records(example_records(), mode)
+    allocations = {}
+    for row in records:
+        key = row["speaker"] if mode == "speaker" else (row["speaker"], row["session"]) if mode == "session" else row["attempt_id"]
+        allocations.setdefault(key, set()).add(row["split"])
+    assert all(len(values) == 1 for values in allocations.values())
+    assert all({r["label"] for r in records if r["split"] == s} == {"hello", "other"} for s in ["train", "validation", "test"])
+    assert records == split_records(example_records(), mode)
+
+
+def test_group_split_requires_enough_groups():
+    with pytest.raises(ValueError, match=">=3"):
+        split_records([{"speaker": "a", "session": "one", "label": "hello"}], "session")
+
+
+def test_gate_other_low_confidence_holdoff_and_label_changes():
+    gate = TriggerGate(load_config())
+    assert not gate.update("hello", .9, 1)
+    assert gate.update("hello", .9, 1.25)
+    assert not gate.update("hello", .9, 1.5)
+    assert not gate.update("hello", .9, 1.75)
+    assert not gate.update("other", .99, 4)
+    assert not gate.update("hello", .9, 4.25)
+    assert not gate.update("no", .9, 4.5)
+    assert gate.update("no", .9, 4.75)
+    assert not gate.update("no", .1, 8)
+    assert not gate.update("no", .9, 8.25)
+
+
+def test_quantization_roundtrip():
+    info = {"dtype": np.int8, "quantization": (1/255, -128)}
+    x = np.array([0, .5, 1], np.float32)
+    q = quantize_input(x, info)
+    assert q.dtype == np.int8
+    np.testing.assert_allclose(dequantize_output(q, info), x, atol=1/255)
+
+
+class DummyCropper:
+    def crop(self, frame):
+        return cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (48, 48)), (0, 0, 32, 32)
+
+
+def test_video_capture_sidecar_prepare_roundtrip(tmp_path):
+    config = load_config()
+    frames = [np.full((64, 64, 3), i * 3, np.uint8) for i in range(61)]
+    path = save_attempt(frames, list(np.arange(61)/30), tmp_path, "hello", "speaker1", "day1", config)
+    rows = records_from_raw(tmp_path)
+    assert len(rows) == 1
+    crops = process_record(rows[0], config, DummyCropper())
+    assert crops.shape == (16, 48, 48)
+    assert crops[-1].mean() > crops[0].mean()
+    assert not json.loads(path.with_suffix('.json').read_text())["audio_recorded"]
+
+
+def test_import_natural_frame_order_and_fps(tmp_path):
+    source = tmp_path / "images"; source.mkdir()
+    for i in range(61):
+        cv2.imwrite(str(source / f"frame{i}.png"), np.full((32, 32, 3), i, np.uint8))
+    manifest = tmp_path / "import.csv"
+    manifest.write_text("path,label,speaker,session,fps\nimages,hello,a,day1,30\n")
+    rows = records_from_csv(manifest)
+    crops = process_record(rows[0], load_config(), DummyCropper())
+    assert crops.shape == (16, 48, 48)
+    assert 55 <= crops[-1].mean() <= 57
+    rows[0]['fps'] = ''
+    with pytest.raises(ValueError, match="fps"):
+        process_record(rows[0], load_config(), DummyCropper())
+
+
+def test_face_detector_does_not_accept_blank_image():
+    crop, box = MouthCropper(load_config()).crop(np.zeros((480, 640, 3), np.uint8))
+    assert crop is None and box is None
