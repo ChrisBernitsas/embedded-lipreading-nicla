@@ -1,5 +1,7 @@
 """Prepare recorded videos or ordered image sequences using shared cropping."""
 import argparse
+import json
+import hashlib
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +19,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "data/processed")
     parser.add_argument("--split-by", choices=["attempt", "session", "speaker"], default="session")
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--split-manifest", type=Path, help="Reuse existing attempt assignments; refuses changed/missing sources")
     args = parser.parse_args()
     if (args.output / "manifest.json").exists():
         parser.error("Prepared dataset already exists. Use a new --output to preserve the frozen split.")
@@ -56,13 +59,27 @@ def main():
     missing = set(labels_for(config)) - {r["label"] for r in accepted}
     if missing:
         raise SystemExit(f"Missing classes: {sorted(missing)}. Add recordings before training.")
-    try:
-        split_records(accepted, args.split_by, config["seed"])
-    except ValueError as exc:
-        raise SystemExit(str(exc)) from exc
+    split_by = args.split_by
+    if args.split_manifest:
+        previous = json.loads(args.split_manifest.read_text())
+        old = {r["attempt_id"]: r for r in previous["records"]}
+        if set(old) != {r["attempt_id"] for r in accepted}:
+            raise SystemExit("Accepted attempts changed; cannot silently reuse a different split")
+        for row in accepted:
+            reference = old[row["attempt_id"]]
+            if any(row[k] != reference[k] for k in ["source_sha256", "label", "speaker", "session"]):
+                raise SystemExit("Source or label changed; frozen split cannot be reused")
+            row["split"] = reference["split"]
+        split_by = previous["split_by"]
+    else:
+        try:
+            split_records(accepted, args.split_by, config["seed"])
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
     write_json(args.output / "manifest.json", {
         "config": config, "config_sha256": configuration_hash(config),
-        "labels": labels_for(config), "split_by": args.split_by,
+        "labels": labels_for(config), "split_by": split_by,
+        "split_source_sha256": hashlib.sha256(args.split_manifest.read_bytes()).hexdigest() if args.split_manifest else None,
         "records": accepted, "rejected_count": len(rejected),
     })
     print(f"Accepted {len(accepted)}, rejected {len(rejected)}. Inspect previews/ before training.")

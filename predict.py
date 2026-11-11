@@ -34,7 +34,7 @@ def main():
             if not ok:
                 raise RuntimeError("Camera read failed")
             now = time.monotonic()
-            crop, box = cropper.crop(frame)
+            crop, box = cropper.crop(frame, timestamp=now)
             if crop is None:
                 history.clear(); gate.reset(); latest = "Need one frontal face"
             else:

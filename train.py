@@ -14,10 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT / "data/processed")
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/baseline")
-    parser.add_argument("--epochs", type=int, default=30)
+    parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--architecture", choices=["pooled", "spatial"], default="spatial")
+    parser.add_argument("--patience", type=int, default=25)
     args = parser.parse_args()
-    if args.epochs < 1 or args.batch_size < 1:
+    if args.epochs < 1 or args.batch_size < 1 or args.patience < 1:
         parser.error("Epochs and batch size must be positive")
     if args.output.exists():
         parser.error("Choose a new output directory to keep previous model runs")
@@ -28,7 +30,7 @@ def main():
     tf.keras.utils.set_random_seed(config["seed"])
     x, y, _ = load_split(args.dataset, manifest, "train")
     xv, yv, _ = load_split(args.dataset, manifest, "validation")
-    model = build_model(config, len(manifest["labels"]))
+    model = build_model(config, len(manifest["labels"]), args.architecture)
     model.compile(optimizer=tf.keras.optimizers.Adam(.001),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     model.summary()
@@ -36,11 +38,12 @@ def main():
     # Choose weights on validation only. The test split is never loaded here.
     history = model.fit(x, y, validation_data=(xv, yv), epochs=args.epochs,
                         batch_size=args.batch_size, callbacks=[
-        tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=7, restore_best_weights=True),
+        tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=args.patience, restore_best_weights=True),
         tf.keras.callbacks.CSVLogger(str(args.output / "history.csv")),
     ], verbose=2)
     model.save(args.output / "model.keras")
     float_metrics = model.evaluate(xv, yv, verbose=0, return_dict=True)
+    train_metrics = model.evaluate(x, y, verbose=0, return_dict=True)
     calibration = x[np.random.default_rng(config["seed"]).permutation(len(x))[:100]]
     # The direct Keras export freezes variables correctly with Keras 3.
     # A hand-written tf.Module wrapper left READ_VARIABLE nodes during calibration.
@@ -57,10 +60,13 @@ def main():
     write_json(args.output / "metadata.json", {
         "config": config, "config_sha256": manifest["config_sha256"],
         "dataset_manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-        "labels": manifest["labels"], "architecture": "temporal_channel_cnn",
+        "labels": manifest["labels"], "architecture": "temporal_channel_cnn_" + args.architecture,
+        "training": {"max_epochs": args.epochs, "batch_size": args.batch_size,
+                     "patience": args.patience, "learning_rate": .001, "seed": config["seed"]},
         "parameters": model.count_params(), "int8_bytes": len(binary),
         "epochs_completed": len(history.history["loss"]),
         "float_validation": {k: float(v) for k, v in float_metrics.items()},
+        "float_train": {k: float(v) for k, v in train_metrics.items()},
         "int8_validation_accuracy": float(np.mean(np.array(predictions) == yv)),
         "test_evaluated": False,
         "nicla_deployment_verified": False,

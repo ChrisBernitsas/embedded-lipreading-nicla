@@ -1,7 +1,8 @@
 # Embedded lip reading — Nicla Vision project
 
 Ten target words plus `other`, collected with laptop webcams. Python 3.12 is
-recommended. This is a starter pipeline, not a trained or board-verified system.
+recommended. A small real-data pilot has been trained; it is not a board-verified
+or reliable continuous word recognizer yet.
 
 ## What is implemented
 
@@ -17,6 +18,25 @@ recommended. This is a starter pipeline, not a trained or board-verified system.
 - `predict.py`: rolling two-second LAPTOP inference, confidence filtering and
   duplicate suppression. Same cropping, normalization and temporal sampling.
 - Host pipeline tests and GitHub CI.
+
+## Current pilot (November 11)
+
+Jason supplied 55 original clips, five per class, from one speaker/session.
+Version 2 preprocessing uses a smoothed face box and a **64 wide × 32 high** mouth
+crop with aspect-preserving resizing. All 55 passed preparation. Original MP4/JSON
+files and the original 33 train / 11 validation / 11 test assignments are unchanged.
+
+The new CNN retains the spatial mouth features instead of averaging them away.
+It achieved **63.6% int8 validation accuracy (7/11)**; float training accuracy was
+90.9% (30/33). This is a tiny, same-speaker/session development result, not evidence
+of accuracy on new speakers or continuous video. The original CNN trained on the
+same revised crops achieved 18.2% int8 validation accuracy. Crop changes alone are
+not proven to explain the improvement. See `experiments/jason-crop-v2-20261111/`.
+
+Latest model: 30,779 parameters, 38,656-byte int8 export. No new test evaluation was
+run during this comparison. The old pilot's test was already examined; collect a
+fresh final holdout for a credible final evaluation. Keep gathering other speakers
+and sessions; do not treat this pilot as ready for deployment.
 
 ## Setup (each teammate)
 
@@ -71,12 +91,35 @@ python prepare.py --split-by session
 ```
 
 Default processing: one frontal face detected with OpenCV, a proportional lower-face
-mouth box, grayscale, 48×48, 16 chronological frames sampled at 8 Hz over two seconds.
+mouth box, grayscale, 64×32, 16 chronological frames sampled at 8 Hz over two seconds.
+Version 2 smooths the face box with a 150 ms time constant on every source frame,
+then resizes without stretching the mouth, padding narrow margins with edge pixels.
+It keeps the full lips and nearby context; it does not mask out the lip outline.
+Missing/multiple faces or a large head jump reset tracking. Preparation rejects
+attempts with these interruptions; live inference clears its rolling window.
+Collection preview and live inference use the same cropper. The preview is guidance;
+raw videos are always saved so preprocessing can be revised without rerecording.
 This is an estimated mouth region, not anatomical lip landmarks. No face, multiple
 faces, bad timing, insufficient duration, or duplicate source content is rejected.
 Review `data/processed/previews/` visually and `rejected.json` before training.
 The `mouth_box` ratios in `config.json` can be adjusted during the pilot. If you change
 preprocessing, regenerate the entire dataset into a NEW output directory and retrain.
+
+To reproduce the latest pilot while preserving every original split assignment:
+
+```sh
+python prepare.py --raw data/raw/jason --output data/pilot-crop-v2 \
+  --split-manifest experiments/jason-pilot-20261111/dataset-manifest.json
+python train.py --dataset data/pilot-crop-v2 --output artifacts/spatial-v2 \
+  --architecture spatial --epochs 100 --batch-size 11 --patience 25
+python evaluate.py --dataset data/pilot-crop-v2 --model artifacts/spatial-v2
+python profile_model.py --dataset data/pilot-crop-v2 --model artifacts/spatial-v2
+# Optional LAPTOP demo of the committed pilot, not a Nicla deployment:
+python predict.py --model experiments/jason-crop-v2-20261111/spatial
+```
+
+The earlier square preprocessing remains supported when loading older model
+metadata; do not combine an older model with new crop settings.
 
 Session split is the default: every (speaker, session) stays together. Aim for
 80% development / 20% test, with 20% of development held for validation; group
@@ -121,6 +164,7 @@ python predict.py --model artifacts/baseline
 
 The first real-data pilot is documented in `experiments/jason-pilot-20261111/`.
 It scored 9.1% on a tiny same-session test and is not a working word recognizer.
+The revised validation-only pilot above supersedes it for ongoing development.
 Synthetic smoke tests verify plumbing only and are not performance evidence. The starter CNN is the compact
 baseline/fallback; the proposed CNN+LSTM is a later experiment, not implemented here.
 The training script uses local TensorFlow; it does not create an Edge Impulse project

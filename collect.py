@@ -89,11 +89,11 @@ def main():
                     if index == len(queue):
                         break
             preview = frame.copy()
-            mouth, box = cropper.crop(frame)
+            mouth, box = cropper.crop(frame, timestamp=now)
             if box:
                 cv2.rectangle(preview, box[:2], box[2:], (0, 220, 0), 2)
-                tile = cv2.cvtColor(cv2.resize(mouth, (144, 144)), cv2.COLOR_GRAY2BGR)
-                preview[-144:, -144:] = tile
+                tile = cv2.cvtColor(cv2.resize(mouth, (192, 96)), cv2.COLOR_GRAY2BGR)
+                preview[-96:, -192:] = tile
             status = "SPACE when ready" if state == "ready" else (
                 f"Start in {max(1, int(deadline - now) + 1)}" if state == "countdown" else "SAY ONCE NOW")
             cv2.putText(preview, f"{index + 1}/{len(queue)} {queue[index].upper()} | {status}",

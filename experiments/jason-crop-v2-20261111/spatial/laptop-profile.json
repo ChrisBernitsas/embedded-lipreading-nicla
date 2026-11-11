@@ -1,0 +1,124 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm64",
+  "warmup": 20,
+  "iterations": 200,
+  "mean_ms": 0.06070018,
+  "p95_ms": 0.0680167,
+  "input_bytes": 32768,
+  "nonconstant_tensor_bytes_without_reuse": 51794,
+  "tensors": [
+    {
+      "name": "serving_default_keras_tensor:0",
+      "shape": [
+        1,
+        32,
+        64,
+        16
+      ],
+      "bytes": 32768
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/conv2d_1/Relu;temporal_channel_cnn_spatial_1/conv2d_1/BiasAdd;temporal_channel_cnn_spatial_1/conv2d_1/convolution;1",
+      "shape": [
+        1,
+        16,
+        32,
+        8
+      ],
+      "bytes": 4096
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/conv2d_1_2/Relu;temporal_channel_cnn_spatial_1/conv2d_1_2/BiasAdd;temporal_channel_cnn_spatial_1/conv2d_1_2/convolution;temporal_channel_cnn_spatial_1/conv2d_1_2/Squeeze",
+      "shape": [
+        1,
+        16,
+        32,
+        16
+      ],
+      "bytes": 8192
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/max_pooling2d_1/MaxPool2d",
+      "shape": [
+        1,
+        8,
+        16,
+        16
+      ],
+      "bytes": 2048
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/conv2d_2_1/Relu;temporal_channel_cnn_spatial_1/conv2d_2_1/BiasAdd;temporal_channel_cnn_spatial_1/conv2d_2_1/convolution;",
+      "shape": [
+        1,
+        8,
+        16,
+        24
+      ],
+      "bytes": 3072
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/max_pooling2d_1_2/MaxPool2d",
+      "shape": [
+        1,
+        4,
+        8,
+        24
+      ],
+      "bytes": 768
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/flatten_1/Shape",
+      "shape": [
+        4
+      ],
+      "bytes": 16
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/flatten_1/strided_slice",
+      "shape": [],
+      "bytes": 4
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/flatten_1/Reshape/shape",
+      "shape": [
+        2
+      ],
+      "bytes": 8
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/flatten_1/Reshape",
+      "shape": [
+        1,
+        768
+      ],
+      "bytes": 768
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/dense_1/MatMul;temporal_channel_cnn_spatial_1/dense_1/Relu;temporal_channel_cnn_spatial_1/dense_1/BiasAdd",
+      "shape": [
+        1,
+        32
+      ],
+      "bytes": 32
+    },
+    {
+      "name": "temporal_channel_cnn_spatial_1/dense_1_2/MatMul;temporal_channel_cnn_spatial_1/dense_1_2/BiasAdd",
+      "shape": [
+        1,
+        11
+      ],
+      "bytes": 11
+    },
+    {
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        11
+      ],
+      "bytes": 11
+    }
+  ],
+  "note": "Laptop model timing includes quantization/tensor I/O/invoke/dequantization; excludes camera/crop. Static tensor sum is a budgeting estimate, NOT total RAM or a TFLM arena bound: excludes scratch, alignment, runtime state and camera buffers. Nicla timing is unmeasured."
+}

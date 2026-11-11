@@ -3,12 +3,15 @@ import numpy as np
 import pytest
 
 
-def test_int8_export_has_no_runtime_variable_initialization(tmp_path):
+@pytest.mark.parametrize("architecture", ["pooled", "spatial"])
+def test_int8_export_has_no_runtime_variable_initialization(tmp_path, architecture):
     tf = pytest.importorskip("tensorflow")
     from lipread.common import load_config
     from lipread.modeling import build_model, open_tflite, run_tflite
-    model = build_model(load_config(), 11)
-    samples = np.random.default_rng(1).random((3, 48, 48, 16), dtype=np.float32)
+    model = build_model(load_config(), 11, architecture)
+    from lipread.common import image_shape
+    height, width = image_shape(load_config())
+    samples = np.random.default_rng(1).random((3, height, width, 16), dtype=np.float32)
     # Initialize and exercise the same direct converter as the training command.
     model(samples, training=False)
     converter = tf.lite.TFLiteConverter.from_keras_model(model)

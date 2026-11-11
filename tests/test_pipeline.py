@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from collect import save_attempt
-from lipread.common import MouthCropper, load_config, natural_key, sample_indices, stack_sequence
+from lipread.common import MouthCropper, fit_mouth, image_shape, load_config, natural_key, sample_indices, stack_sequence
 from lipread.dataset import process_record, records_from_csv, records_from_raw, split_records
 from lipread.modeling import TriggerGate, dequantize_output, quantize_input
 
@@ -88,7 +88,9 @@ def test_quantization_roundtrip():
 
 
 class DummyCropper:
-    def crop(self, frame):
+    def reset(self):
+        pass
+    def crop(self, frame, timestamp=None):
         return cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (48, 48)), (0, 0, 32, 32)
 
 
@@ -143,3 +145,56 @@ def test_import_natural_frame_order_and_fps(tmp_path):
 def test_face_detector_does_not_accept_blank_image():
     crop, box = MouthCropper(load_config()).crop(np.zeros((480, 640, 3), np.uint8))
     assert crop is None and box is None
+
+
+def test_rectangular_resize_preserves_lip_geometry():
+    roi = np.zeros((20, 40), np.uint8)
+    roi[5:15, 15:25] = 255
+    output = fit_mouth(roi, load_config())
+    assert output.shape == (32, 64)
+    ys, xs = np.where(output > 128)
+    assert abs(np.ptp(xs) - np.ptp(ys)) <= 1
+    # Previously exported models must keep their original preprocessing.
+    assert fit_mouth(roi, {"image_size": 48}).shape == (48, 48)
+
+
+def test_crop_smoothing_resets_and_rejects_large_jumps():
+    class Detector:
+        box = (100, 100, 200, 200)
+        def detectMultiScale(self, *args, **kwargs):
+            return [] if self.box is None else [self.box]
+    cropper = MouthCropper(load_config())
+    cropper.detector = Detector()
+    frame = np.zeros((480, 640, 3), np.uint8)
+    first, box1 = cropper.crop(frame, timestamp=0.)
+    cropper.detector.box = (110, 100, 200, 200)
+    _, box2 = cropper.crop(frame, timestamp=.03)
+    assert first.shape == image_shape(load_config())
+    assert 0 < box2[0] - box1[0] < 10
+    cropper.detector.box = (350, 100, 200, 200)
+    assert cropper.crop(frame, timestamp=.06) == (None, None)
+    assert cropper.face is None
+    cropper.detector.box = None
+    assert cropper.crop(frame, timestamp=.09) == (None, None)
+
+
+def test_prepared_sequence_uses_same_frame_tracking_as_live(monkeypatch):
+    import lipread.dataset as dataset
+    config = load_config()
+    frames = [np.tile(np.arange(640, dtype=np.uint8), (480, 1))[..., None].repeat(3, axis=2) for _ in range(61)]
+    times = np.arange(61) / 30
+    monkeypatch.setattr(dataset, "read_source", lambda record: (frames, times))
+    class Detector:
+        def __init__(self):
+            self.calls = 0
+        def detectMultiScale(self, *args, **kwargs):
+            self.calls += 1
+            return [(100 + self.calls % 5, 100, 200, 200)]
+    prepared_cropper = MouthCropper(config)
+    prepared_cropper.detector = Detector()
+    actual = process_record({}, config, prepared_cropper)
+    live_cropper = MouthCropper(config)
+    live_cropper.detector = Detector()
+    history = [live_cropper.crop(frame, timestamp=float(t))[0] for frame, t in zip(frames, times)]
+    np.testing.assert_array_equal(actual, np.stack(history)[sample_indices(times, config)])
+    assert prepared_cropper.detector.calls > config['sequence_frames']

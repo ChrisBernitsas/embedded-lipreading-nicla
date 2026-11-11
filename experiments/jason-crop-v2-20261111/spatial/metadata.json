@@ -1,0 +1,75 @@
+{
+  "config": {
+    "words": [
+      "hello",
+      "goodbye",
+      "yes",
+      "no",
+      "please",
+      "thanks",
+      "help",
+      "stop",
+      "water",
+      "computer"
+    ],
+    "other_label": "other",
+    "clip_seconds": 2.0,
+    "sequence_frames": 16,
+    "preprocessing_version": 2,
+    "image_width": 64,
+    "image_height": 32,
+    "mouth_box": [
+      0.18,
+      0.64,
+      0.64,
+      0.3
+    ],
+    "crop_smoothing_seconds": 0.15,
+    "camera_width": 640,
+    "camera_height": 480,
+    "camera_fps": 30,
+    "min_face_pixels": 80,
+    "seed": 42,
+    "stride_seconds": 0.25,
+    "confidence_threshold": 0.8,
+    "matching_predictions": 2,
+    "holdoff_seconds": 2.0
+  },
+  "config_sha256": "4682ef2e7e0136700d672dcc9595b55c96b5cd36263910fb2882558aada741bb",
+  "dataset_manifest_sha256": "0e2c6d586e47976f8dc64820a4ad10c3cd7769d5dd149708c15c48edfb755ab9",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "architecture": "temporal_channel_cnn_spatial",
+  "training": {
+    "max_epochs": 100,
+    "batch_size": 11,
+    "patience": 25,
+    "learning_rate": 0.001,
+    "seed": 42
+  },
+  "parameters": 30779,
+  "int8_bytes": 38656,
+  "epochs_completed": 97,
+  "float_validation": {
+    "accuracy": 0.6363636255264282,
+    "loss": 1.2049065828323364
+  },
+  "float_train": {
+    "accuracy": 0.9090909361839294,
+    "loss": 0.42803096771240234
+  },
+  "int8_validation_accuracy": 0.6363636363636364,
+  "test_evaluated": false,
+  "nicla_deployment_verified": false
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .common import stack_sequence
+from .common import image_shape, stack_sequence
 
 
 def load_split(dataset, manifest, split):
@@ -19,22 +19,26 @@ def load_split(dataset, manifest, split):
     return np.stack(xs), np.array(ys), rows
 
 
-def build_model(config, count):
+def build_model(config, count, architecture="pooled"):
     import tensorflow as tf
-    size, frames = config["image_size"], config["sequence_frames"]
+    height, width = image_shape(config)
+    frames = config["sequence_frames"]
+    if architecture not in {"pooled", "spatial"}:
+        raise ValueError("Unknown architecture")
     # Temporal order is represented by separate input channels, not a still image.
     return tf.keras.Sequential([
-        tf.keras.layers.Input((size, size, frames)),
+        tf.keras.layers.Input((height, width, frames)),
         tf.keras.layers.Conv2D(8, 3, strides=2, padding="same", activation="relu"),
         tf.keras.layers.Conv2D(16, 3, padding="same", activation="relu"),
         tf.keras.layers.MaxPool2D(2),
         tf.keras.layers.Conv2D(24, 3, padding="same", activation="relu"),
         tf.keras.layers.MaxPool2D(2),
-        tf.keras.layers.GlobalAveragePooling2D(),
+        # Flatten retains where lip edges occur; pooled is the original baseline.
+        tf.keras.layers.Flatten() if architecture == "spatial" else tf.keras.layers.GlobalAveragePooling2D(),
         tf.keras.layers.Dense(32, activation="relu"),
         tf.keras.layers.Dropout(.25),
         tf.keras.layers.Dense(count, activation="softmax"),
-    ], name="temporal_channel_cnn")
+    ], name="temporal_channel_cnn_" + architecture)
 
 
 class TriggerGate:

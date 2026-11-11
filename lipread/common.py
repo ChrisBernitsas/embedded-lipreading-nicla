@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+import math
 from pathlib import Path
 
 import cv2
@@ -14,12 +15,30 @@ def load_config(path=None):
     labels = config["words"] + [config["other_label"]]
     if len(set(labels)) != len(labels):
         raise ValueError("Class labels must be unique")
-    if config["clip_seconds"] <= 0 or config["sequence_frames"] < 2 or config["image_size"] < 8:
+    if config["clip_seconds"] <= 0 or config["sequence_frames"] < 2 or min(image_shape(config)) < 8:
         raise ValueError("Invalid sequence configuration")
     x, y, w, h = config["mouth_box"]
     if min(x, y) < 0 or min(w, h) <= 0 or x + w > 1 or y + h > 1:
         raise ValueError("mouth_box must be inside the face, in normalized coordinates")
     return config
+
+
+def image_shape(config):
+    """Height/width; retain compatibility with already exported square models."""
+    return (config.get("image_height", config.get("image_size", 48)),
+            config.get("image_width", config.get("image_size", 48)))
+
+
+def fit_mouth(roi, config):
+    """Resize without stretching lips; pad the narrow margins with edge pixels."""
+    height, width = image_shape(config)
+    if config.get("preprocessing_version", 1) == 1:
+        return cv2.resize(roi, (width, height), interpolation=cv2.INTER_AREA)
+    scale = min(width / roi.shape[1], height / roi.shape[0])
+    w, h = max(1, round(roi.shape[1] * scale)), max(1, round(roi.shape[0] * scale))
+    resized = cv2.resize(roi, (w, h), interpolation=cv2.INTER_AREA)
+    top, left = (height - h) // 2, (width - w) // 2
+    return cv2.copyMakeBorder(resized, top, height-h-top, left, width-w-left, cv2.BORDER_REPLICATE)
 
 
 def labels_for(config):
@@ -64,9 +83,15 @@ class MouthCropper:
         self.detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
         if self.detector.empty():
             raise RuntimeError("OpenCV face detector could not be loaded")
+        self.reset()
 
-    def crop(self, frame):
+    def reset(self):
+        self.face = None
+        self.last_time = None
+
+    def crop(self, frame, timestamp=None):
         if frame is None or frame.size == 0:
+            self.reset()
             return None, None
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         boxes = self.detector.detectMultiScale(
@@ -75,16 +100,30 @@ class MouthCropper:
         )
         # Reject multiple faces rather than silently switching speakers.
         if len(boxes) != 1:
+            self.reset()
             return None, None
-        x, y, w, h = map(int, boxes[0])
+        face = np.asarray(boxes[0], dtype=float)
+        tau = self.config.get("crop_smoothing_seconds", 0)
+        if tau > 0 and timestamp is not None and self.face is not None and self.last_time is not None:
+            dt = timestamp - self.last_time
+            if dt <= 0:
+                raise ValueError("Crop timestamps must increase")
+            # Reject a large head move rather than mixing two positions/speakers.
+            displacement = np.linalg.norm(face[:2] - self.face[:2]) / self.face[2]
+            if displacement > .35:
+                self.reset()
+                return None, None
+            alpha = 1 - math.exp(-dt / tau)
+            face = self.face + alpha * (face - self.face)
+        self.face, self.last_time = face, timestamp
+        x, y, w, h = face
         rx, ry, rw, rh = self.config["mouth_box"]
         x1, y1 = int(x + rx * w), int(y + ry * h)
         x2, y2 = int(x + (rx + rw) * w), int(y + (ry + rh) * h)
         roi = gray[y1:y2, x1:x2]
         if roi.size == 0:
             return None, None
-        size = self.config["image_size"]
-        return cv2.resize(roi, (size, size), interpolation=cv2.INTER_AREA), (x1, y1, x2, y2)
+        return fit_mouth(roi, self.config), (x1, y1, x2, y2)
 
 
 def stack_sequence(frames):

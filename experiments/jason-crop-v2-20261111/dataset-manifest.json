@@ -1,0 +1,607 @@
+{
+  "config": {
+    "words": [
+      "hello",
+      "goodbye",
+      "yes",
+      "no",
+      "please",
+      "thanks",
+      "help",
+      "stop",
+      "water",
+      "computer"
+    ],
+    "other_label": "other",
+    "clip_seconds": 2.0,
+    "sequence_frames": 16,
+    "preprocessing_version": 2,
+    "image_width": 64,
+    "image_height": 32,
+    "mouth_box": [
+      0.18,
+      0.64,
+      0.64,
+      0.3
+    ],
+    "crop_smoothing_seconds": 0.15,
+    "camera_width": 640,
+    "camera_height": 480,
+    "camera_fps": 30,
+    "min_face_pixels": 80,
+    "seed": 42,
+    "stride_seconds": 0.25,
+    "confidence_threshold": 0.8,
+    "matching_predictions": 2,
+    "holdoff_seconds": 2.0
+  },
+  "config_sha256": "4682ef2e7e0136700d672dcc9595b55c96b5cd36263910fb2882558aada741bb",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "split_by": "attempt",
+  "split_source_sha256": "72f800e56ce9202cf8a9d06e0c894b92014c1dee7768ed0949b788ed3fc762e6",
+  "records": [
+    {
+      "attempt_id": "065abe07e40f4ff7a204b7ea273f5f19",
+      "label": "hello",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/065abe07e40f4ff7a204b7ea273f5f19.npz",
+      "source_sha256": "cd2e8150edf361a0511f8c678fcfa8ef093a956afbe2c2678a795eabffafa557",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "1ce68b829cc64ce4b1cd2423a06549de",
+      "label": "please",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/1ce68b829cc64ce4b1cd2423a06549de.npz",
+      "source_sha256": "67fbac5c8264415da1b43babd84dc311e461edb1bb14d7a864d10eef7d42463e",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "23f99dec75f740498fb8ef43da79c441",
+      "label": "stop",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/23f99dec75f740498fb8ef43da79c441.npz",
+      "source_sha256": "3db7363bcecf831b32750eeaec6d8fc492042f7c039292e257dab94ba49ee23d",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "2fa03927a6f440f29ac2d352b7de027d",
+      "label": "water",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/2fa03927a6f440f29ac2d352b7de027d.npz",
+      "source_sha256": "2b1f6b9d12c5958d460ae96af7c42f8500689c59bba171ae76a774044b04664e",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "300a9a4de0e14943addc04764b33f808",
+      "label": "stop",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/300a9a4de0e14943addc04764b33f808.npz",
+      "source_sha256": "7f56b5f60ca3c0a3890fb1af81ac19d9f7bab1c5af17b32ce33989a4ae805b42",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "301ae263d7044500aa0088ae56b7e178",
+      "label": "computer",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/301ae263d7044500aa0088ae56b7e178.npz",
+      "source_sha256": "a22d2be2bb1e8779c5a96e48541f4e1596337af19895bb8ceb41bfc97b3242a7",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "3187bc2a6c314938a22e7b969e7d9190",
+      "label": "goodbye",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/3187bc2a6c314938a22e7b969e7d9190.npz",
+      "source_sha256": "a2503cfa9211192b66eeeb6d1f09d42defc224caf7d0fe2c609711df8cb1fd9c",
+      "duplicate_timestamps_removed": 2,
+      "split": "train"
+    },
+    {
+      "attempt_id": "347e5333a5994189a6ef744d7029b0c0",
+      "label": "computer",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/347e5333a5994189a6ef744d7029b0c0.npz",
+      "source_sha256": "7f62687b58804a34f8d773bb7ebf5635fc5ed714f10005e42d50ce49a6222685",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "37ea51c0935742b5915315f2f22970e8",
+      "label": "water",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/37ea51c0935742b5915315f2f22970e8.npz",
+      "source_sha256": "055ccd72d05b48a08349a8f41cd9b713ec3890cdbb74802cdddcf4cb4ca6e035",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "3868714c8d45453c9664a69bb3828444",
+      "label": "please",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/3868714c8d45453c9664a69bb3828444.npz",
+      "source_sha256": "60e3537ce1e9c54e445e6a34b23afefe775e0e5c250c012c038d26a54d544cd8",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "3d5f0bda57294a7abc532ee4a74454c0",
+      "label": "computer",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/3d5f0bda57294a7abc532ee4a74454c0.npz",
+      "source_sha256": "46717223e31d1d06b276f202f5b154f195f52ced1c44f6f6c7aaa13634c41664",
+      "duplicate_timestamps_removed": 1,
+      "split": "train"
+    },
+    {
+      "attempt_id": "3e89086cd8d046b59d8c0ded1b4d2b8f",
+      "label": "stop",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/3e89086cd8d046b59d8c0ded1b4d2b8f.npz",
+      "source_sha256": "09ead2750fecb45015a4555dfc63014effb4bb6027421071525e976257831529",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "45776fc8abdc4957937f751f9560b066",
+      "label": "water",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/45776fc8abdc4957937f751f9560b066.npz",
+      "source_sha256": "32d5d1ce654531484e22f2371543e5107b158a1cad6b5d4af3d7dcc9d31a67c1",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "4bc00c5fdaa049ca9568569876d7e33a",
+      "label": "goodbye",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/4bc00c5fdaa049ca9568569876d7e33a.npz",
+      "source_sha256": "f493fba12831ac8eb2092074a7fc2649549e12fb3df5ae73c1fa9cf684f0b49e",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "4eaeaa5dd71049e19f7573521d59ac42",
+      "label": "yes",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/4eaeaa5dd71049e19f7573521d59ac42.npz",
+      "source_sha256": "766a2879591fd87e6de9fdedafb8ec33b8d8abfa1ff6404c31684529efb9e44c",
+      "duplicate_timestamps_removed": 2,
+      "split": "train"
+    },
+    {
+      "attempt_id": "4fa75dc49e844e78af5c72de115fc853",
+      "label": "goodbye",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/4fa75dc49e844e78af5c72de115fc853.npz",
+      "source_sha256": "f34a00be7bc01e3c6615e6aaeb8b62988f589430d46a156ea7db5dd93a10f339",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "552d355d62e34f0dbf537b2b92a9495f",
+      "label": "no",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/552d355d62e34f0dbf537b2b92a9495f.npz",
+      "source_sha256": "7b3bf396c13eb55c86e61abef426138817b856f8ee08e651b321c28cc03b3e62",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "5845c40715984641840b8ee440a185e2",
+      "label": "yes",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/5845c40715984641840b8ee440a185e2.npz",
+      "source_sha256": "819da58a07dd5db834d2fb1a15f9bd895bc0c2c91bf7bc2eb838843113fff218",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "589965d7cbad4f969b0f3179c7f5fe90",
+      "label": "stop",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/589965d7cbad4f969b0f3179c7f5fe90.npz",
+      "source_sha256": "2b417def18f47922344a00d6d214961889ad3d9947d01fc73db8822834f6c9bb",
+      "duplicate_timestamps_removed": 2,
+      "split": "train"
+    },
+    {
+      "attempt_id": "5a38677b3fe44c86af4b1c04885e49a9",
+      "label": "other",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/5a38677b3fe44c86af4b1c04885e49a9.npz",
+      "source_sha256": "b73836a1e0e5e873865ff7b77d82f9729dc9119a7239ca0e885a6d45087c1d92",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "630e03f892f74d64bc5a2797c3365161",
+      "label": "hello",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/630e03f892f74d64bc5a2797c3365161.npz",
+      "source_sha256": "e8cdf42f312628a318dce25d478c4a38fcf07cadbecfdf4f341f21e89d35e204",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "63d0640fa682430f82437034d4a4109f",
+      "label": "yes",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/63d0640fa682430f82437034d4a4109f.npz",
+      "source_sha256": "f9a66882bfa24831e636a2c0ceeac9619181a19b0b9ae63d605ebbb13febfa22",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "643e952b3a364c9b94335f08d30d710e",
+      "label": "help",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/643e952b3a364c9b94335f08d30d710e.npz",
+      "source_sha256": "87bc42d3cd8d72ae19f07e5c9d6ddec895a6efe8bdf787fc539e9193c3fd9320",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "6ed95186124f419294b444fe52d6e41f",
+      "label": "water",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/6ed95186124f419294b444fe52d6e41f.npz",
+      "source_sha256": "77beb0cffe510a934b02fd5d05be1552449345199f3229e9305bf9abd11dc8d0",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "7996d610c1f34e12a254953d2c170f73",
+      "label": "help",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/7996d610c1f34e12a254953d2c170f73.npz",
+      "source_sha256": "1aad4fad23301ad01fa99284d54ee0e5f40ad08facd2d8e873bd005302d2e499",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "7ab84bd7661149fa8ef7faf5c4fa6c52",
+      "label": "hello",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/7ab84bd7661149fa8ef7faf5c4fa6c52.npz",
+      "source_sha256": "cfae63cee2466e829cd19f06b05f2ed4bc6b0fe280bd53a4c8aae3454571a646",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "7b5f26077e7c4ecca18e2ef9982c271f",
+      "label": "help",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/7b5f26077e7c4ecca18e2ef9982c271f.npz",
+      "source_sha256": "940b8c2aa2f989414c84fdae870c60c01753e85025f80b8bd5cc0d551ec45f71",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "7c9172f04b434e31a06d16aa49d91b74",
+      "label": "computer",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/7c9172f04b434e31a06d16aa49d91b74.npz",
+      "source_sha256": "5240231d19ba47cd9b1ea4f92fca4c7faa0cdadf623c3481c15ecd1ac5cd1aea",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "8151bef9204c405e9a4eb72011ee6968",
+      "label": "goodbye",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/8151bef9204c405e9a4eb72011ee6968.npz",
+      "source_sha256": "e9ec9f95976c803832720d1719e33636262a83b2c80a1568afd131ee92ed315c",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "818e2d4ab67e4625b9b7698a67d15f40",
+      "label": "other",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/818e2d4ab67e4625b9b7698a67d15f40.npz",
+      "source_sha256": "68192086acaa09ad3a3e68715dd5c5129062a4add0486d0d7c919a74471d404d",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "853b6d7eec0f49338864c572c7c1d16f",
+      "label": "hello",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/853b6d7eec0f49338864c572c7c1d16f.npz",
+      "source_sha256": "34290c9a16be5fdbfaca6b321b87faa1fc22ab4b98ee3d4ca5d5114ebe2d35a4",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "85d2d0c20a834761aa8c9e70f01c87bd",
+      "label": "thanks",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/85d2d0c20a834761aa8c9e70f01c87bd.npz",
+      "source_sha256": "37479a8685ad28eba7a6dc325b6d66ae5f4a916f2465dc1ce1475a5988be837c",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "8b4fa8b138ab43869014b26f6f9b23bd",
+      "label": "help",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/8b4fa8b138ab43869014b26f6f9b23bd.npz",
+      "source_sha256": "56515c077fbd3bd41433dbd75ebfa23d8f0e130480870eb4b492f5c68b75d6e3",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "97505cfe55514eb48c198fddf02bfc49",
+      "label": "please",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/97505cfe55514eb48c198fddf02bfc49.npz",
+      "source_sha256": "146481a2106187fb73e744fac1ef4b39c9641f4e6f10738c1bc8d1730c1059f4",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "9cdabf756f2348ff9a25d82421d2b216",
+      "label": "thanks",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/9cdabf756f2348ff9a25d82421d2b216.npz",
+      "source_sha256": "65d81cb0eedc039adf981f4044d3a69217738ea621d296688635128489c09b5b",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "9ef3227802864a6dbecef0ebc3949752",
+      "label": "no",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/9ef3227802864a6dbecef0ebc3949752.npz",
+      "source_sha256": "0788366150aadbab263d18e8193c7f530b7fc365c625a04461e86b1b15a89283",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "a697854af64443a9bffb1b77c87ea77b",
+      "label": "water",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/a697854af64443a9bffb1b77c87ea77b.npz",
+      "source_sha256": "8f2833f430dec1028fb7f1dceea97b60a5a9bc78a33488499efcdbc9f93de90d",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "a6f59c7f8f6a46988937122b2c8572c1",
+      "label": "yes",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/a6f59c7f8f6a46988937122b2c8572c1.npz",
+      "source_sha256": "a6b56234f10dd1e82c71c7bc3f373cd0ec5928845fcb9007e5d014967a5aef00",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "af4a38ae8b784b08ad8f51c2bd1d11e2",
+      "label": "goodbye",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/af4a38ae8b784b08ad8f51c2bd1d11e2.npz",
+      "source_sha256": "0c3e0c54ff6a3d6446bb61d8aa41d0eb064f7b16ee4a5f41354cbd5fb2a910bc",
+      "duplicate_timestamps_removed": 1,
+      "split": "train"
+    },
+    {
+      "attempt_id": "b0e62fbc84e141678bf759bec25ebe51",
+      "label": "hello",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/b0e62fbc84e141678bf759bec25ebe51.npz",
+      "source_sha256": "624d08fd99ceb5d56f37f0176adf613ad432a8d18c3aa1f7ad566213d0c20713",
+      "duplicate_timestamps_removed": 1,
+      "split": "train"
+    },
+    {
+      "attempt_id": "b11a68c10ce44c2481079552f3504668",
+      "label": "other",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/b11a68c10ce44c2481079552f3504668.npz",
+      "source_sha256": "c05974f0ff9f59002b64aee4e5ec3576545a3e0480259b52fb6463cb1ebbc965",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "b3a2ee12f1b84edf8ee393c997f90f79",
+      "label": "thanks",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/b3a2ee12f1b84edf8ee393c997f90f79.npz",
+      "source_sha256": "7dac9bc4cf0206f67bdb7459b77b13be0110b3709f0485d3d21f60743d05b163",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "bfa6f16fa2b040ff92846960ceb7fccd",
+      "label": "computer",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/bfa6f16fa2b040ff92846960ceb7fccd.npz",
+      "source_sha256": "0eafd2a619abfa7e5f902992d6c0a5c3324ee7b90fddc99c8442b6465b51654b",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "cb3856c557b74e8a979c56e6aca5bf7f",
+      "label": "other",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/cb3856c557b74e8a979c56e6aca5bf7f.npz",
+      "source_sha256": "cf45554f86322a316e0fd135b6281d76a7b07f1dd999f9790dc1467575e4b1c7",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "cf1bccec24114798bbcbfe4d18d7b130",
+      "label": "help",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/cf1bccec24114798bbcbfe4d18d7b130.npz",
+      "source_sha256": "a17cf93891189c22b9ad805cf21f1a45afb9d002f47fd304c92bf45a630b6d24",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "d22ec49919d74b9c816bd340c97fa87b",
+      "label": "stop",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/d22ec49919d74b9c816bd340c97fa87b.npz",
+      "source_sha256": "e67b9e30f423de73073f04a92b632439886cc3fd942def86d9bf04e40c939fdf",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "d623f4f5931541adb52bc8c070d5ab51",
+      "label": "other",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/d623f4f5931541adb52bc8c070d5ab51.npz",
+      "source_sha256": "8b78726e76e1921164adca7a89529cdd75c85c6357a41ddb4531314d353d415e",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "e4c85f90c3dc459cb106df243e821952",
+      "label": "no",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/e4c85f90c3dc459cb106df243e821952.npz",
+      "source_sha256": "b436afbc4aeddfbd88e0c827a0a5f7fba49780ed153fad008a2b66d4a1418259",
+      "duplicate_timestamps_removed": 0,
+      "split": "train"
+    },
+    {
+      "attempt_id": "ea5d3c54f1004dc7b3cb15a715cb1729",
+      "label": "no",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/ea5d3c54f1004dc7b3cb15a715cb1729.npz",
+      "source_sha256": "27cedaff08ff85dc915cf1df72af1cf6573db1301ffc19a3017e7b8fae25ba7e",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "ec18b157bb3a4739bc877a32aed473ed",
+      "label": "thanks",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/ec18b157bb3a4739bc877a32aed473ed.npz",
+      "source_sha256": "6394c2c4b6a88f17bc04d618368f13c6c1968ffc542fbc0a6d5a8b784e21c556",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "edf91da4366b493a8d3856d2398a3e44",
+      "label": "no",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/edf91da4366b493a8d3856d2398a3e44.npz",
+      "source_sha256": "6076e8c6fb77fc3ce3260a362ca7aae323d557c8aef9b8af94cf739a3ad15d33",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "f3fac15657394321a4d001b5997555a5",
+      "label": "yes",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/f3fac15657394321a4d001b5997555a5.npz",
+      "source_sha256": "60c3b9e85d4f3affc15b462a5292c3d221786da80ad3a1c73bde6b67cf301415",
+      "duplicate_timestamps_removed": 1,
+      "split": "train"
+    },
+    {
+      "attempt_id": "f63fb375cc8d48babb743aa802b5413e",
+      "label": "please",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/f63fb375cc8d48babb743aa802b5413e.npz",
+      "source_sha256": "d052caf348cda733aab503da66a1089d2789bc3bb7fee792e64779518a525b4e",
+      "duplicate_timestamps_removed": 0,
+      "split": "validation"
+    },
+    {
+      "attempt_id": "fa2845004b7144ffbbfd823521c44230",
+      "label": "thanks",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/fa2845004b7144ffbbfd823521c44230.npz",
+      "source_sha256": "17e6d81e35c074402ce8baea168f5c74eaf0efbacc390dc56b259c189311be31",
+      "duplicate_timestamps_removed": 0,
+      "split": "test"
+    },
+    {
+      "attempt_id": "fcd71208f701401c9cfbe28032dc65f1",
+      "label": "please",
+      "speaker": "jason",
+      "session": "day1",
+      "sequence": "sequences/fcd71208f701401c9cfbe28032dc65f1.npz",
+      "source_sha256": "ac5a8691124879ee16c2733cb4bcfb1d3d8f91fdafae2bfe2f7808e0a43cbbaa",
+      "duplicate_timestamps_removed": 1,
+      "split": "train"
+    }
+  ],
+  "rejected_count": 0
+}

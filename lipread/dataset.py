@@ -74,11 +74,16 @@ def process_record(record, config, cropper):
     frames, times = read_source(record)
     selected = sample_indices(times, config)
     crops = []
-    for i in selected:
-        crop, _ = cropper.crop(frames[i])
+    cropper.reset()
+    # Version 2 updates tracking on every source frame, as live inference does.
+    indexes = range(int(selected[-1]) + 1) if config.get("preprocessing_version", 1) >= 2 else selected
+    selected_set = set(map(int, selected))
+    for i in indexes:
+        crop, _ = cropper.crop(frames[i], timestamp=float(times[i]))
         if crop is None:
-            raise ValueError(f"Exactly one face required at selected frame {i}")
-        crops.append(crop)
+            raise ValueError(f"Exactly one stable frontal face required at frame {i}")
+        if i in selected_set:
+            crops.append(crop)
     return np.stack(crops)
 
 
