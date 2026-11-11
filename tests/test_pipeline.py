@@ -104,6 +104,27 @@ def test_video_capture_sidecar_prepare_roundtrip(tmp_path):
     assert not json.loads(path.with_suffix('.json').read_text())["audio_recorded"]
 
 
+def test_tied_windows_capture_timestamps_are_deduplicated(tmp_path):
+    config = load_config()
+    frames = [np.full((64, 64, 3), i * 3, np.uint8) for i in range(61)]
+    times = list(np.arange(61) / 30)
+    times[15] = times[14]
+    save_attempt(frames, times, tmp_path, "hello", "a", "day1", config)
+    record = records_from_raw(tmp_path)[0]
+    assert process_record(record, config, DummyCropper()).shape == (16, 48, 48)
+    assert record["duplicate_timestamps_removed"] == 1
+
+
+def test_backward_capture_timestamp_is_still_rejected(tmp_path):
+    config = load_config()
+    frames = [np.zeros((64, 64, 3), np.uint8) for _ in range(61)]
+    times = list(np.arange(61) / 30)
+    times[15] = times[14] - .01
+    save_attempt(frames, times, tmp_path, "hello", "a", "day1", config)
+    with pytest.raises(ValueError, match="backward"):
+        process_record(records_from_raw(tmp_path)[0], config, DummyCropper())
+
+
 def test_import_natural_frame_order_and_fps(tmp_path):
     source = tmp_path / "images"; source.mkdir()
     for i in range(61):

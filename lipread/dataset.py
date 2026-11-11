@@ -60,7 +60,14 @@ def read_source(record):
         times = np.arange(len(frames)) / fps
     if len(times) != len(frames):
         raise ValueError("Timestamp count differs from decoded frame count")
-    return frames, times
+    times = np.asarray(times, dtype=float)
+    if not np.all(np.isfinite(times)) or np.any(np.diff(times) < 0):
+        raise ValueError("Frame timestamps must be finite and never run backward")
+    # Some Windows captures have tied clock readings. Keep one frame per tied
+    # timestamp without inventing timing or replacing it with the nominal fps.
+    keep = np.r_[True, np.diff(times) > 0]
+    record["duplicate_timestamps_removed"] = int(len(times) - keep.sum())
+    return [frame for frame, retained in zip(frames, keep) if retained], times[keep]
 
 
 def process_record(record, config, cropper):

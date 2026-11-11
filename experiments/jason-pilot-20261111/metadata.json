@@ -1,0 +1,61 @@
+{
+  "config": {
+    "words": [
+      "hello",
+      "goodbye",
+      "yes",
+      "no",
+      "please",
+      "thanks",
+      "help",
+      "stop",
+      "water",
+      "computer"
+    ],
+    "other_label": "other",
+    "clip_seconds": 2.0,
+    "sequence_frames": 16,
+    "image_size": 48,
+    "mouth_box": [
+      0.2,
+      0.58,
+      0.6,
+      0.32
+    ],
+    "camera_width": 640,
+    "camera_height": 480,
+    "camera_fps": 30,
+    "min_face_pixels": 80,
+    "seed": 42,
+    "stride_seconds": 0.25,
+    "confidence_threshold": 0.8,
+    "matching_predictions": 2,
+    "holdoff_seconds": 2.0
+  },
+  "config_sha256": "87177e94fd8de9d0bb099705320d9a70bcd93ed51defcd183f6c3e39d9af59ff",
+  "dataset_manifest_sha256": "72f800e56ce9202cf8a9d06e0c894b92014c1dee7768ed0949b788ed3fc762e6",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "architecture": "temporal_channel_cnn",
+  "parameters": 6971,
+  "int8_bytes": 14000,
+  "epochs_completed": 10,
+  "float_validation": {
+    "accuracy": 0.09090909361839294,
+    "loss": 2.4018564224243164
+  },
+  "int8_validation_accuracy": 0.09090909090909091,
+  "test_evaluated": true,
+  "nicla_deployment_verified": false
+}

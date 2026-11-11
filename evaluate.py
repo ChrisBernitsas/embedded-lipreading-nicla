@@ -54,6 +54,9 @@ def main():
                         for r, a, p, s in zip(rows, y, predicted, scores)],
         "note": "Clip evaluation does not measure continuous-stream false triggers or Nicla latency.",
     })
+    if args.split == "test":
+        metadata["test_evaluated"] = True
+        write_json(args.model / "metadata.json", metadata)
     print(f"{args.split} accuracy: {np.mean(predicted == y):.1%}; {len(y)} complete attempts")
     print("Actual rows / predicted columns:", manifest["labels"])
     print(matrix)

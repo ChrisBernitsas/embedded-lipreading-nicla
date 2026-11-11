@@ -1,0 +1,274 @@
+{
+  "split": "test",
+  "unit": "complete word attempt",
+  "split_by": "attempt",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "attempts": 11,
+  "accuracy": 0.09090909090909091,
+  "confusion_counts_actual_rows": [
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "precision": [
+    0.0,
+    0.0,
+    0.09090909090909091,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "recall": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "f1": [
+    0.0,
+    0.0,
+    0.16666666666666669,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "laptop_inference_ms_mean": 0.08028399580242959,
+  "predictions": [
+    {
+      "attempt_id": "3868714c8d45453c9664a69bb3828444",
+      "actual": "please",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "7996d610c1f34e12a254953d2c170f73",
+      "actual": "help",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "7c9172f04b434e31a06d16aa49d91b74",
+      "actual": "computer",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "8151bef9204c405e9a4eb72011ee6968",
+      "actual": "goodbye",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "853b6d7eec0f49338864c572c7c1d16f",
+      "actual": "hello",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "a697854af64443a9bffb1b77c87ea77b",
+      "actual": "water",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "a6f59c7f8f6a46988937122b2c8572c1",
+      "actual": "yes",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "b11a68c10ce44c2481079552f3504668",
+      "actual": "other",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "d22ec49919d74b9c816bd340c97fa87b",
+      "actual": "stop",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "edf91da4366b493a8d3856d2398a3e44",
+      "actual": "no",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "fa2845004b7144ffbbfd823521c44230",
+      "actual": "thanks",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    }
+  ],
+  "note": "Clip evaluation does not measure continuous-stream false triggers or Nicla latency."
+}

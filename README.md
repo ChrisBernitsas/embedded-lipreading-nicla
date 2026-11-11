@@ -56,11 +56,13 @@ Record the pilot first. After reviewing crops/timing, aim initially for 20–30
 attempts per word per speaker, spread across sessions. More data may be needed.
 Record some additional `other` clips with `--labels other --repetitions 20`.
 
-Original video and JSON sidecars go to `data/raw/<speaker>/<session>/` and stay
-off GitHub. No audio is captured or used for labeling/inference. Keep originals
+Original video and JSON sidecars go to `data/raw/<speaker>/<session>/` and are
+ignored by Git by default. The team deliberately committed Jason's small pilot
+to this PRIVATE repository to share it; use separate private storage for larger
+collections. No audio is captured or used for labeling/inference. Keep originals
 private and share them with your teammate only through an agreed private folder.
 Merge both laptops' speaker folders into one `data/raw/` before preparing data.
-Do not upload real recordings, identifying metadata or model artifacts to this repo.
+Do not make the repository or participant recordings public without consent.
 
 ## 2. Prepare and inspect
 
@@ -117,8 +119,9 @@ python evaluate.py --model artifacts/baseline --split test --confirm-final
 python predict.py --model artifacts/baseline
 ```
 
-No real model has been trained by creating this repository. Synthetic smoke tests
-verify plumbing only and are not performance evidence. The starter CNN is the compact
+The first real-data pilot is documented in `experiments/jason-pilot-20261111/`.
+It scored 9.1% on a tiny same-session test and is not a working word recognizer.
+Synthetic smoke tests verify plumbing only and are not performance evidence. The starter CNN is the compact
 baseline/fallback; the proposed CNN+LSTM is a later experiment, not implemented here.
 The training script uses local TensorFlow; it does not create an Edge Impulse project
 or upload data. If the course requires Edge Impulse training/import, decide that path

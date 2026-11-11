@@ -47,6 +47,7 @@ def main():
             cv2.imwrite(str(previews / (record["attempt_id"] + ".png")), contact)
             accepted.append({k: record[k] for k in ["attempt_id", "label", "speaker", "session"]} | {
                 "sequence": str(dest.relative_to(args.output)), "source_sha256": digest,
+                "duplicate_timestamps_removed": record.get("duplicate_timestamps_removed", 0),
             })
         except (ValueError, OSError, KeyError) as exc:
             rejected.append({"path": record.get("path"), "reason": str(exc)})
