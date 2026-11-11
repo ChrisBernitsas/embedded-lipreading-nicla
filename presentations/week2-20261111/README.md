@@ -15,3 +15,8 @@ pending. Evidence: `experiments/jason-crop-v2-20261111/`.
 The original PDF was supplied by Chris; its editable slide source was not available
 locally. The other slides remain in their existing design. Codex assisted with the
 pipeline, pilot comparison and update; team members should review the work.
+
+Preprocessing review update: status now records the private Edge Impulse project,
+and the data slide includes the processing steps. The plan prioritizes checking
+Nicla crops and collecting more sessions. No additional model training was run
+for this update. See `PREPROCESSING.md` for the full project map.

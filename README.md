@@ -19,6 +19,12 @@ or reliable continuous word recognizer yet.
   duplicate suppression. Same cropping, normalization and temporal sampling.
 - Host pipeline tests and GitHub CI.
 
+## Preprocessing map
+
+See [PREPROCESSING.md](PREPROCESSING.md) for the current pipeline, collection
+protocol, quality checks and remaining milestones. Further model development and
+Edge Impulse uploads/training are paused while these steps are reviewed.
+
 ## Current pilot (November 11)
 
 Jason supplied 55 original clips, five per class, from one speaker/session.
