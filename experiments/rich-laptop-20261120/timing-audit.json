@@ -1,0 +1,9 @@
+{
+  "clips": 220,
+  "distinct_frames_per_clip": 48,
+  "configured_max_error_seconds": 0.045,
+  "observed_max_error_seconds": 0.04166666666666674,
+  "median_clip_max_error_seconds": 0.025666666667045007,
+  "source_pixels_interpolated_or_repeated": false,
+  "test_predictions_computed": false
+}

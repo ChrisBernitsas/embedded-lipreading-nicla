@@ -64,6 +64,30 @@ def sample_indices(times, config, window_start=None):
     targets = np.arange(config["sequence_frames"]) * config["clip_seconds"] / config["sequence_frames"]
     if times[-1] < targets[-1]:
         raise ValueError("Clip is too short for the configured temporal window")
+    if config.get("sampling_policy") == "monotonic_unique":
+        if len(times) < len(targets):
+            raise ValueError("Not enough distinct frames for monotonic sampling")
+        error = np.abs(targets[:, None] - times[None, :])
+        tolerance = config.get("max_sampling_error_seconds", config["clip_seconds"] / config["sequence_frames"] / 2)
+        cost = np.where(error <= tolerance, error ** 2, np.inf)
+        back = np.full(cost.shape, -1, dtype=int)
+        previous_cost = cost[0].copy()
+        for row in range(1, len(targets)):
+            current = np.full(len(times), np.inf)
+            best, best_index = np.inf, -1
+            for column in range(len(times)):
+                if column and previous_cost[column-1] < best:
+                    best, best_index = previous_cost[column-1], column-1
+                current[column] = cost[row, column] + best
+                back[row, column] = best_index
+            previous_cost = current
+        column = int(np.argmin(previous_cost))
+        if not np.isfinite(previous_cost[column]):
+            raise ValueError("Recording has a large timing gap for distinct-frame sampling")
+        result = [column]
+        for row in range(len(targets)-1, 0, -1):
+            column = int(back[row, column]); result.append(column)
+        return np.array(result[::-1])
     indexes = np.searchsorted(times, targets)
     indexes = np.minimum(indexes, len(times) - 1)
     previous = np.maximum(indexes - 1, 0)
@@ -179,17 +203,43 @@ class MouthCropper:
         return fit_mouth(roi, self.config), (x1, y1, x2, y2)
 
 
+def activity_resample(frames):
+    """Visual-only activity alignment; no labels/audio and no source modification.
+
+    This deliberately normalizes motion duration and can repeat source frames.
+    It is an experimental model-input transform, not a claim of sensor FPS.
+    """
+    array = np.asarray(frames)
+    length,height,width = array.shape
+    if length < 4:return array
+    center = array[:,int(height*.2):int(height*.82),int(width*.2):int(width*.8)].astype(np.float32)/255.
+    center -= center.mean(axis=(1,2),keepdims=True)
+    motion = np.mean(np.abs(np.diff(center,axis=0)),axis=(1,2))
+    smoothed = np.convolve(motion,[.25,.5,.25],mode='same')
+    threshold = max(float(np.percentile(smoothed,25))*2.5,float(smoothed.max())*.25,.005)
+    active = np.flatnonzero(smoothed>threshold)
+    if not len(active):return array
+    start=max(0,int(active[0])-3);end=min(length-1,int(active[-1])+4)
+    if end-start<5:return array
+    indexes=np.round(np.linspace(start,end,length)).astype(int)
+    return array[indexes]
+
+
 def stack_sequence(frames, config=None):
     """[time,height,width] uint8 -> [height,width,time] float32 in [0,1]."""
     array = np.asarray(frames)
     if array.ndim != 3:
         raise ValueError("Expected grayscale frame sequence")
+    if (config or {}).get('input_temporal_policy') == 'visual_activity':
+        array = activity_resample(array)
     x = np.moveaxis(array, 0, -1).astype(np.float32) / 255.0
     mode = (config or {}).get("input_normalization", "unit")
     if mode == "sequence_standardize":
         x = (x - x.mean()) / max(float(x.std()), .05)
     elif mode != "unit":
         raise ValueError("Unknown input normalization")
+    if (config or {}).get("input_layout") == "time_height_width_channel":
+        return np.moveaxis(x, -1, 0)[..., None]
     return x
 
 

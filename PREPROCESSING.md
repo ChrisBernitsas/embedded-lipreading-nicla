@@ -2,11 +2,12 @@
 
 ## Current scope
 
-Finish and verify preprocessing, collection protocol and the Week 2 presentation.
-Further model development, cloud training and uploads are paused. The existing
-pilot results can be reported as preliminary evidence; they do not establish a
-working Nicla system. A private Edge Impulse project exists at:
-https://studio.edgeimpulse.com/studio/1161559
+Laptop development is active; neither Nicla nor Raspberry Pi deployment is underway.
+The original 16-frame pipeline remains supported. The research configuration
+`configs/rich-v1.json` uses 48 distinct 96×64 mouth crops over two seconds, with
+per-sequence normalization. All 220 current clips pass this preparation.
+See the current results and limitations in `README.md` and
+`experiments/rich-laptop-20261120/README.md`. Edge Impulse has not trained these models.
 
 ## Pipeline
 
@@ -20,10 +21,10 @@ flowchart LR
     F --> G[16 ordered frames over 2 seconds]
     G --> H[Review previews and quality report]
     H --> I[Freeze complete-attempt splits]
-    I --> J[Later: sequence training and Nicla deployment]
+    I --> J[Laptop sequence training and validation]
 ```
 
-The final stage is planned work. The processing scripts do not upload recordings
+Board deployment remains planned work. The processing scripts do not upload recordings
 or train automatically.
 
 ## Decisions already implemented
@@ -82,7 +83,7 @@ changes the live task. The old project selected speaking frames using audio;
 our planned live system is visual-only. Any future alignment or augmentation must
 be consistent with the intended live pipeline and evaluated separately.
 
-## Current audit
+## Historical initial audit (November 11)
 
 - 55 accepted clips, five per class, one speaker and one session.
 - Shape per attempt: 16 × 32 × 64 grayscale uint8 values.

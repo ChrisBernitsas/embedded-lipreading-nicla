@@ -1,0 +1,106 @@
+{
+  "config": {
+    "words": [
+      "hello",
+      "goodbye",
+      "yes",
+      "no",
+      "please",
+      "thanks",
+      "help",
+      "stop",
+      "water",
+      "computer"
+    ],
+    "other_label": "other",
+    "clip_seconds": 2.0,
+    "sequence_frames": 48,
+    "preprocessing_version": 4,
+    "face_selection": "foreground",
+    "face_detector_fallback": true,
+    "face_hold_seconds": 0.2,
+    "image_width": 96,
+    "image_height": 64,
+    "mouth_box": [
+      0.18,
+      0.64,
+      0.64,
+      0.3
+    ],
+    "crop_smoothing_seconds": 0.15,
+    "camera_width": 640,
+    "camera_height": 480,
+    "camera_fps": 30,
+    "min_face_pixels": 80,
+    "seed": 42,
+    "stride_seconds": 0.25,
+    "confidence_threshold": 0.8,
+    "matching_predictions": 2,
+    "holdoff_seconds": 2.0,
+    "input_layout": "time_height_width_channel",
+    "input_normalization": "sequence_standardize",
+    "sampling_policy": "monotonic_unique",
+    "max_sampling_error_seconds": 0.045,
+    "input_temporal_policy": "visual_activity"
+  },
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "architecture": "frame_cnn_temporal_convolution",
+  "inference_backend": "tflite_float",
+  "parameters": 358651,
+  "keras_bytes": 1578991,
+  "dataset_manifest_sha256": "c2b88f90823e4d313c2bcbf3d807866ad254136f11231d6290b876c2fcd340e2",
+  "float_train": {
+    "accuracy": 0.5804196000099182,
+    "loss": 1.1554423570632935
+  },
+  "float_validation": {
+    "accuracy": 0.24242424964904785,
+    "loss": 2.6476895809173584
+  },
+  "training_seconds": 136.15948087500874,
+  "epochs_completed": 61,
+  "selected_epoch": 36,
+  "selection": "Validation accuracy, with validation loss as tie-breaker",
+  "augmentation": "Train only: shared spatial shift, temporal speed/offset, coherent brightness/contrast",
+  "training": {
+    "learning_rate": 0.0001,
+    "batch_size": 8,
+    "max_epochs": 100,
+    "patience": 25,
+    "warmup_epochs": 0
+  },
+  "transfer": {
+    "source_model_sha256": "f312a9f4b1b7da905703b9ec404f5c6412c4b12f0a9f2942f0208029e1588bc2",
+    "transferred": "backbone",
+    "classifier": "New randomly initialized classifier; no old class mapping reused",
+    "source_metadata": "a80be788be06b777b41bc8259db29ca2ea70d6c9931b1d45939fed64a1daf19a"
+  },
+  "linear_probe": {
+    "C": 1.0,
+    "feature_scale_floor": 0.05,
+    "fit_split": "train only",
+    "training_accuracy": 0.972027972027972,
+    "validation_accuracy": 0.09090909090909091,
+    "validation_loss": 3.611598014831543
+  },
+  "tensorflow_devices": [
+    "/physical_device:CPU:0"
+  ],
+  "test_evaluated": false,
+  "nicla_deployment_verified": false,
+  "raspberry_pi_verified": false,
+  "model_filename": "model-float32.tflite",
+  "tflite_bytes": 1466164
+}

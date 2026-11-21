@@ -9,7 +9,8 @@ import cv2
 import numpy as np
 
 from lipread.common import MouthCropper, ROOT, sample_indices, stack_sequence
-from lipread.modeling import TriggerGate, open_tflite, run_tflite
+from lipread.modeling import TriggerGate, load_predictor
+from lipread.async_prediction import PredictionWorker
 
 
 def main():
@@ -17,16 +18,16 @@ def main():
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--model", type=Path, default=ROOT / "artifacts/baseline")
     args = parser.parse_args()
-    metadata = json.loads((args.model / "metadata.json").read_text())
+    metadata, predict_scores = load_predictor(args.model)
     config, labels = metadata["config"], metadata["labels"]
-    interpreter, inputs, outputs = open_tflite(args.model / "model-int8.tflite")
+    worker = PredictionWorker(predict_scores)
     cropper, gate = MouthCropper(config), TriggerGate(config)
     cap = cv2.VideoCapture(args.camera)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, config["camera_width"])
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, config["camera_height"])
     if not cap.isOpened():
         raise SystemExit("Cannot open webcam")
-    history, latest, last_run = deque(), "Collecting frames", 0
+    history, latest, last_run, generation = deque(), "Collecting frames", 0, 0
     print("Laptop-only inference. Q quits. Continuous behavior needs separate evaluation.")
     try:
         while True:
@@ -36,7 +37,7 @@ def main():
             now = time.monotonic()
             crop, box = cropper.crop(frame, timestamp=now)
             if crop is None:
-                history.clear(); gate.reset(); latest = "Need one frontal face"
+                history.clear(); gate.reset(); latest = "Need foreground face"; generation += 1
             else:
                 history.append((now, crop))
                 # Keep the frame immediately before the start of the window too.
@@ -49,21 +50,23 @@ def main():
                     try:
                         indexes = sample_indices(times, config, window_start=now - config["clip_seconds"])
                     except ValueError:
-                        gate.reset(); latest = "Camera too slow / frame gap"
+                        gate.reset(); latest = "Camera too slow / frame gap"; generation += 1
                     else:
                         x = stack_sequence([history[int(i)][1] for i in indexes], config)
-                        scores = run_tflite(interpreter, inputs, outputs, x)
-                        best = int(np.argmax(scores)); label, score = labels[best], float(scores[best])
-                        latest = f"{label}: {score:.2f}"
-                        if gate.update(label, score, now):
-                            print(json.dumps({"word": label, "confidence": round(score, 4), "monotonic_seconds": now}), flush=True)
+                        worker.submit(x, generation)
                     last_run = now
+            scores = worker.poll(generation)
+            if scores is not None:
+                best = int(np.argmax(scores)); label, score = labels[best], float(scores[best])
+                latest = f"{label}: {score:.2f}"
+                if gate.update(label, score, now):
+                    print(json.dumps({"word": label, "confidence": round(score, 4), "monotonic_seconds": now}), flush=True)
             cv2.putText(frame, latest, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, .7, (0, 220, 0), 2)
             cv2.imshow("Lip reading - LAPTOP", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            if cv2.waitKey(1) & 0xFF == ord("q") or cv2.getWindowProperty("Lip reading - LAPTOP", cv2.WND_PROP_VISIBLE) < 1:
                 break
     finally:
-        cap.release(); cv2.destroyAllWindows()
+        cap.release(); cv2.destroyAllWindows(); worker.close()
 
 
 if __name__ == "__main__":

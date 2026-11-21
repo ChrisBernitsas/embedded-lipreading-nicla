@@ -22,8 +22,46 @@ or reliable continuous word recognizer yet.
 ## Preprocessing map
 
 See [PREPROCESSING.md](PREPROCESSING.md) for the current pipeline, collection
-protocol, quality checks and remaining milestones. Further model development and
-Edge Impulse uploads/training are paused while these steps are reviewed.
+protocol, quality checks and remaining milestones. Laptop model development has resumed. Board deployment and Edge Impulse training
+have not been performed for the current models.
+
+## Latest results — November 20, laptop only
+
+All 220 clips from four speakers pass reviewed foreground-mouth preprocessing.
+We compared the small CNN with a stronger shared frame CNN plus temporal
+convolutions, using 48 distinct chronological 96×64 crops per two-second clip.
+Training ran locally on the CPU, not Edge Impulse or the laptop GPU.
+
+| Candidate | Validation (33 attempts) |
+|---|---:|
+| Previous normalized small CNN | 9/33 (27.3%) |
+| Rich temporal model from scratch | 4/33 (12.1%) |
+| Old-project frame/backbone transfer | 5/33 (15.2%) |
+| Transfer with matched mouth context | 7/33 (21.2%) |
+| Same transfer with visual activity alignment | 8/33 (24.2%) |
+| Light regularization, no augmentation control | 3/33 (9.1%) |
+
+The larger model did not improve on the small CNN. Keep the small CNN as the
+best development candidate. Neither meets the 70% goal. Validation has been used
+for several comparisons and is no longer an unbiased final performance estimate.
+The previously scored 44-attempt test is also development evidence; no new test
+scoring was performed. Collect fresh recordings for final evaluation.
+
+Pretraining on the old project's **different 50-word task** reached 97.7% validation;
+matched-context adaptation reached 96%. Those are source-task scores, **not**
+accuracy on our ten words. Only old training/validation images were used; old test
+images were not used. Its spoken word `other` was not mapped to our background class.
+
+Double-click **Run Laptop Demo.command** for the best small CNN, or
+**Run Rich Laptop Demo.command** for the experimental larger model. These open
+the webcam locally; they do not program either board. Camera permission is needed.
+The confidence gate is provisional; continuous false triggers and misses still
+need measurement. Q closes the preview.
+
+Evidence and reproduction: [rich laptop experiments](experiments/rich-laptop-20261120/README.md).
+Next: increase from five to roughly 20–30 attempts per class/person across sessions,
+review crops, and freeze a fresh evaluation set. More recordings do not guarantee
+70%; further changes must be judged on new development data.
 
 ## Current pilot (November 11)
 

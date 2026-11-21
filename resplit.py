@@ -11,7 +11,7 @@ from lipread.common import configuration_hash, write_json
 from lipread.dataset import split_records
 
 
-def resplit(source, output, mode="speaker-attempt", normalization=None):
+def resplit(source, output, mode="speaker-attempt", normalization=None, temporal_policy=None):
     source, output = Path(source), Path(output)
     if output.exists():
         raise ValueError("Choose a new output directory; existing splits are never overwritten")
@@ -25,6 +25,9 @@ def resplit(source, output, mode="speaker-attempt", normalization=None):
     split_records(rows, mode, manifest["config"]["seed"])
     if normalization:
         manifest["config"]["input_normalization"] = normalization
+    if temporal_policy:
+        manifest['config']['input_temporal_policy']=temporal_policy
+    if normalization or temporal_policy:
         manifest["config_sha256"] = configuration_hash(manifest["config"])
     output.mkdir(parents=True)
     for row in rows:
@@ -48,5 +51,6 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split-by", choices=["speaker-attempt", "speaker", "session", "attempt"], default="speaker-attempt")
     parser.add_argument("--normalization", choices=["unit", "sequence_standardize"])
+    parser.add_argument('--temporal-policy',choices=['full_window','visual_activity'])
     args = parser.parse_args()
-    print(dict(resplit(args.source, args.output, args.split_by, args.normalization)))
+    print(dict(resplit(args.source, args.output, args.split_by, args.normalization, args.temporal_policy)))

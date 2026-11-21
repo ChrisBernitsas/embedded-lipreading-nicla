@@ -1,0 +1,10 @@
+{
+  "split": "old validation only",
+  "attempts": 300,
+  "accuracy": {
+    "ordered": 0.9766666666666667,
+    "shuffled": 0.9366666666666666,
+    "static_middle": 0.49666666666666665
+  },
+  "purpose": "Diagnostic of dependence on temporal ordering/static appearance; not new-vocabulary results or final test."
+}

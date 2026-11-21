@@ -1,0 +1,362 @@
+{
+  "accuracy": 0.12121212121212122,
+  "attempts": 33,
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "confusion_counts_actual_rows": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ]
+  ],
+  "predictions": [
+    {
+      "attempt_id": "016a0d08433f4ea8b0121c45180233ba",
+      "actual": "help",
+      "predicted": "water",
+      "confidence": 0.10508277267217636
+    },
+    {
+      "attempt_id": "34ddf56f84914146b0c132c8b5912e9d",
+      "actual": "yes",
+      "predicted": "water",
+      "confidence": 0.10328880697488785
+    },
+    {
+      "attempt_id": "65abc44eecd64376a8fea945cc2af4d6",
+      "actual": "water",
+      "predicted": "water",
+      "confidence": 0.10560256242752075
+    },
+    {
+      "attempt_id": "8ea0e9c291d149b49b366e25bb10f834",
+      "actual": "stop",
+      "predicted": "water",
+      "confidence": 0.10506240278482437
+    },
+    {
+      "attempt_id": "c5306620cb4a4e4286cb587146d8c552",
+      "actual": "please",
+      "predicted": "water",
+      "confidence": 0.10673435032367706
+    },
+    {
+      "attempt_id": "d575c8951a2946dfa975bc2dd5266389",
+      "actual": "please",
+      "predicted": "water",
+      "confidence": 0.10787635296583176
+    },
+    {
+      "attempt_id": "114360c290674305b0816f50980ac03a",
+      "actual": "hello",
+      "predicted": "water",
+      "confidence": 0.10078224539756775
+    },
+    {
+      "attempt_id": "26f606c739184098924b8b8cafc1e1f2",
+      "actual": "computer",
+      "predicted": "thanks",
+      "confidence": 0.0997140109539032
+    },
+    {
+      "attempt_id": "9937e39ff6ac40e89b05fd2d91f0c300",
+      "actual": "goodbye",
+      "predicted": "thanks",
+      "confidence": 0.09914794564247131
+    },
+    {
+      "attempt_id": "9ccd727283af43a78c3ae166431895b9",
+      "actual": "hello",
+      "predicted": "thanks",
+      "confidence": 0.09836545586585999
+    },
+    {
+      "attempt_id": "9dc2b7ad67f5470bba51f1c7216b6516",
+      "actual": "stop",
+      "predicted": "water",
+      "confidence": 0.10182620584964752
+    },
+    {
+      "attempt_id": "9f30888cbdac4937ae83420d40ea264c",
+      "actual": "other",
+      "predicted": "water",
+      "confidence": 0.10091307759284973
+    },
+    {
+      "attempt_id": "a8fa7aac0b4b4f52bbba5682c4229bc1",
+      "actual": "other",
+      "predicted": "thanks",
+      "confidence": 0.09884057939052582
+    },
+    {
+      "attempt_id": "d8538817d92c465a86134799319f0733",
+      "actual": "computer",
+      "predicted": "water",
+      "confidence": 0.10180774331092834
+    },
+    {
+      "attempt_id": "e7d55467c5234887bb88870fdfd3487b",
+      "actual": "help",
+      "predicted": "thanks",
+      "confidence": 0.098856121301651
+    },
+    {
+      "attempt_id": "ed13aa6f9b7846caa289e00ff556ff68",
+      "actual": "goodbye",
+      "predicted": "water",
+      "confidence": 0.0987442284822464
+    },
+    {
+      "attempt_id": "301ae263d7044500aa0088ae56b7e178",
+      "actual": "computer",
+      "predicted": "water",
+      "confidence": 0.09840160608291626
+    },
+    {
+      "attempt_id": "3187bc2a6c314938a22e7b969e7d9190",
+      "actual": "goodbye",
+      "predicted": "water",
+      "confidence": 0.09773615002632141
+    },
+    {
+      "attempt_id": "4eaeaa5dd71049e19f7573521d59ac42",
+      "actual": "yes",
+      "predicted": "thanks",
+      "confidence": 0.09892942756414413
+    },
+    {
+      "attempt_id": "6ed95186124f419294b444fe52d6e41f",
+      "actual": "water",
+      "predicted": "water",
+      "confidence": 0.09831131249666214
+    },
+    {
+      "attempt_id": "9cdabf756f2348ff9a25d82421d2b216",
+      "actual": "thanks",
+      "predicted": "thanks",
+      "confidence": 0.09848625957965851
+    },
+    {
+      "attempt_id": "9ef3227802864a6dbecef0ebc3949752",
+      "actual": "no",
+      "predicted": "other",
+      "confidence": 0.09921447932720184
+    },
+    {
+      "attempt_id": "a697854af64443a9bffb1b77c87ea77b",
+      "actual": "water",
+      "predicted": "water",
+      "confidence": 0.09836715459823608
+    },
+    {
+      "attempt_id": "a6f59c7f8f6a46988937122b2c8572c1",
+      "actual": "yes",
+      "predicted": "thanks",
+      "confidence": 0.0982331857085228
+    },
+    {
+      "attempt_id": "b11a68c10ce44c2481079552f3504668",
+      "actual": "other",
+      "predicted": "water",
+      "confidence": 0.09869366139173508
+    },
+    {
+      "attempt_id": "e4c85f90c3dc459cb106df243e821952",
+      "actual": "no",
+      "predicted": "other",
+      "confidence": 0.09743387252092361
+    },
+    {
+      "attempt_id": "fcd71208f701401c9cfbe28032dc65f1",
+      "actual": "please",
+      "predicted": "thanks",
+      "confidence": 0.0994681641459465
+    },
+    {
+      "attempt_id": "5bbb9c46e86744aabc437c97ce9c6331",
+      "actual": "thanks",
+      "predicted": "water",
+      "confidence": 0.09940287470817566
+    },
+    {
+      "attempt_id": "5f9d0da9cc01454ca36b8b4c1243398c",
+      "actual": "thanks",
+      "predicted": "water",
+      "confidence": 0.09893397986888885
+    },
+    {
+      "attempt_id": "5fadbe126ab74ddab04b6c1c2209e6fa",
+      "actual": "hello",
+      "predicted": "water",
+      "confidence": 0.09761402010917664
+    },
+    {
+      "attempt_id": "7752fca9dbaf448781806cf0aa282e70",
+      "actual": "stop",
+      "predicted": "water",
+      "confidence": 0.0976322740316391
+    },
+    {
+      "attempt_id": "80308aa8d1cf45bd8d78959f88dfcea2",
+      "actual": "help",
+      "predicted": "water",
+      "confidence": 0.09469573199748993
+    },
+    {
+      "attempt_id": "ff881fffefe5423a89869ab08fc1dbad",
+      "actual": "no",
+      "predicted": "water",
+      "confidence": 0.09605196118354797
+    }
+  ]
+}

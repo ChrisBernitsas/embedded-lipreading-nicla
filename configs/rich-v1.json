@@ -1,0 +1,43 @@
+{
+  "words": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer"
+  ],
+  "other_label": "other",
+  "clip_seconds": 2.0,
+  "sequence_frames": 48,
+  "preprocessing_version": 4,
+  "face_selection": "foreground",
+  "face_detector_fallback": true,
+  "face_hold_seconds": 0.2,
+  "image_width": 96,
+  "image_height": 64,
+  "mouth_box": [
+    0.18,
+    0.64,
+    0.64,
+    0.3
+  ],
+  "crop_smoothing_seconds": 0.15,
+  "camera_width": 640,
+  "camera_height": 480,
+  "camera_fps": 30,
+  "min_face_pixels": 80,
+  "seed": 42,
+  "stride_seconds": 0.25,
+  "confidence_threshold": 0.8,
+  "matching_predictions": 2,
+  "holdoff_seconds": 2.0,
+  "input_layout": "time_height_width_channel",
+  "input_normalization": "sequence_standardize",
+  "sampling_policy": "monotonic_unique",
+  "max_sampling_error_seconds": 0.045
+}

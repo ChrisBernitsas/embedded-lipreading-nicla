@@ -1,0 +1,14 @@
+{
+  "attempt_id": "016a0d08433f4ea8b0121c45180233ba",
+  "split": "validation",
+  "raw_video_preprocessing_matches_saved_sequence": true,
+  "shape": [
+    48,
+    64,
+    96
+  ],
+  "actual_label": "help",
+  "predicted_label": "thanks",
+  "correct": false,
+  "note": "Smoke test confirms the code path, not recognition accuracy. No test-set clip used."
+}
