@@ -1,0 +1,303 @@
+{
+  "session_directory": "data/raw/chris/development_20261120_214921",
+  "attempts": 55,
+  "counts": {
+    "hello": 5,
+    "no": 5,
+    "other": 5,
+    "thanks": 5,
+    "help": 5,
+    "water": 5,
+    "goodbye": 5,
+    "yes": 5,
+    "computer": 5,
+    "stop": 5,
+    "please": 5
+  },
+  "raw_mp4_json_pairs_complete": true,
+  "duplicate_sources_against_previous_279": 0,
+  "face_landmark_timing_extraction_passed": 55,
+  "extraction_failures": 0,
+  "visual_review": "Five sampled chronological full frames from two attempts per class (22 attempts). Mouth visible and no obvious widespread capture failure. This is not independent verification of spoken labels.",
+  "audio_recorded": false,
+  "new_session_model_training_or_prediction_performed": false,
+  "committed_edge_impulse_export_includes_this_session": false,
+  "note": "Existing frozen 279-attempt export is unchanged. Keep this new session available for a fresh check before choosing a new training split or vocabulary.",
+  "sources": [
+    {
+      "attempt_id": "011d28076f90466e97c4485b67a5f284",
+      "label": "hello",
+      "source_sha256": "ad2afffc27f098a9564b07af1ccc150df721210d0e5aa4c3605ad2faf4bcd815"
+    },
+    {
+      "attempt_id": "05a87656a02f4481abf6cf798c7b9d0d",
+      "label": "no",
+      "source_sha256": "7e48bd91b4780c19ccfb346c04d74000a93478ff9c8ac931218fc78d270b3773"
+    },
+    {
+      "attempt_id": "0ca2d948ae4e4bee8e9cb5c87d9d2c2b",
+      "label": "no",
+      "source_sha256": "1b2a50645ea0b1e27d28d88339c8174860d511e798bed98d58e788344d631296"
+    },
+    {
+      "attempt_id": "0e35908d0a47401a9415d962d92a5423",
+      "label": "other",
+      "source_sha256": "a97f4fdb321d2dd3cdb58affd12168ca3bd157cc150a75cd416fb80c46234ce4"
+    },
+    {
+      "attempt_id": "0ffeb7d359994d4f98fdf8d99f63baa7",
+      "label": "thanks",
+      "source_sha256": "9d068dac53e2cbbb01bd91a14603adc98d4917e372474cbe16efb14bc6dd373c"
+    },
+    {
+      "attempt_id": "12f328d6c450453997b20d2697aa0261",
+      "label": "help",
+      "source_sha256": "a8c5a6804846666c44fa6c59ed1d68284dfb12b26305120a073b838ae348237c"
+    },
+    {
+      "attempt_id": "14eb3cbb81ce4f3b8499d803232de4a5",
+      "label": "water",
+      "source_sha256": "d919e6e65da93b264781e15353854dd1a7c2e656d57f3624c435d604655e5607"
+    },
+    {
+      "attempt_id": "19e08e7339154ee88c7cc05b83d67028",
+      "label": "thanks",
+      "source_sha256": "f989955fc8d3d14224a8bf26fcd4a89518c2085dc73cb6001fee5a9177a9ea74"
+    },
+    {
+      "attempt_id": "1b8a8f9161284f24950cf3b745ba5b3f",
+      "label": "help",
+      "source_sha256": "4685f5bb9068bfd77a02ee6c721ad3da155834b8bbd4938683e226bb2d14a74c"
+    },
+    {
+      "attempt_id": "1c95545ae738477c93d8d629be2194b7",
+      "label": "goodbye",
+      "source_sha256": "3c92d0cb5432938ced46b4fd44039802acad91471a984521d316248e48c2557d"
+    },
+    {
+      "attempt_id": "1cf28c37c46b46eba1349990797594ac",
+      "label": "no",
+      "source_sha256": "1e4e4a1b7e06dcb149ae22a9568afcd269e5a206b38c285a86e43fc6b5b12854"
+    },
+    {
+      "attempt_id": "1e59979f29d74dd1985ff8b973c7a29c",
+      "label": "hello",
+      "source_sha256": "95d0e8f705e97f853a5a8552a7ee7ce9c7c5daad48a85b8b0426fd11c6b10e9c"
+    },
+    {
+      "attempt_id": "21f6f091562a43faafc16a7a84ada604",
+      "label": "yes",
+      "source_sha256": "a5e0cb1e77188615178d0f5ce63beaa9ad2346d22a012d0fad1baab5a7b86fe0"
+    },
+    {
+      "attempt_id": "2a659b55819340e788f1f065f639815a",
+      "label": "other",
+      "source_sha256": "bf2754714b8dbff192dd72fb17b30232e1052713fd2003824e33b165b33036a4"
+    },
+    {
+      "attempt_id": "2eefbd1645d54717a7d1b84ad9f0e4e8",
+      "label": "computer",
+      "source_sha256": "19d1dddd7b617d78add9681abc36ed23f6fddae8f6877a87a12ea580883e4f78"
+    },
+    {
+      "attempt_id": "3193c8a5f1f24c76a6a980522b85c512",
+      "label": "water",
+      "source_sha256": "08a74b908051387699f01ee879d229c6978bfa18afa1522a1ffc0fb643ca31a5"
+    },
+    {
+      "attempt_id": "3a57464b380544e8bfc3b1e3b06f1719",
+      "label": "other",
+      "source_sha256": "7e13f0832f04e0867389a237097f7a1edf4d042e1f4e9529d6d4afd73b445f49"
+    },
+    {
+      "attempt_id": "3a8239ac588043588b1385876c68fff9",
+      "label": "yes",
+      "source_sha256": "26fc14fc7d2d4259c89a8ee74f045295258e7ef84c4609f9ef9e6039cd2cd672"
+    },
+    {
+      "attempt_id": "3d38c06177214b16982c95488dc03fcd",
+      "label": "stop",
+      "source_sha256": "f4e735f8d2ff870b693f23ec49888de8d9e1991c493cbe3f411df40519d803c6"
+    },
+    {
+      "attempt_id": "4059889515374fada1fb05ec3dab46c0",
+      "label": "no",
+      "source_sha256": "197297b6b737d5516bbaa449bb1a4a3bddf30f7a7fc1629a160a58d5170cd2ed"
+    },
+    {
+      "attempt_id": "4ba694737c444cfe9c8a177fbe42419d",
+      "label": "computer",
+      "source_sha256": "fb52ec7b5a5e69821d9908fb3e3e00e5df1f18dbf7e6575acfb36466867151c2"
+    },
+    {
+      "attempt_id": "4e154fa36e7d4ee2a117c9c435a3ab9d",
+      "label": "computer",
+      "source_sha256": "a1c4a70c787b64a1750565661afd996f2d2920192400c0afa8ab5b602e511534"
+    },
+    {
+      "attempt_id": "59426d959d8642b3a2d573a48b954523",
+      "label": "thanks",
+      "source_sha256": "1f603522168d3d4edb6166e1cf5363589a556223737022a92a368adfb8474517"
+    },
+    {
+      "attempt_id": "59993cb61fe543babf4426eaa87c0bae",
+      "label": "please",
+      "source_sha256": "4b93ae44472f04ab7066bd0c49bf47ef98ef78c0eee1daaa28ff50189b02f5d1"
+    },
+    {
+      "attempt_id": "65f76dfa37fc4ee59d13d142a30316a6",
+      "label": "other",
+      "source_sha256": "d42bd170b2f448e614a78fad6747af5264db522d3acb390e9381c325983d1ce0"
+    },
+    {
+      "attempt_id": "6a2687d78e84408587a6e161bfa37fd8",
+      "label": "please",
+      "source_sha256": "06a145c137181352fe2d4af71e3eb29302ab0d17446605c8abc872452f979cae"
+    },
+    {
+      "attempt_id": "77b8a35b4ff54fa29b413b71975c837d",
+      "label": "please",
+      "source_sha256": "421ba7874ec98db0318671495b73238cfa739f552554c390d1b66713225afb19"
+    },
+    {
+      "attempt_id": "7810c3d0409c4a63b65e1fdb1a29891c",
+      "label": "hello",
+      "source_sha256": "06e6f281d8748242162cc329aa3282219661aa02bd64b7375a5f4509aa607620"
+    },
+    {
+      "attempt_id": "82ef387fb2df45f2bed39d6bd14e78e8",
+      "label": "stop",
+      "source_sha256": "02233b159bb535d7ef168bcd09ba30dfb1e5590344020495106d3a09153b5f73"
+    },
+    {
+      "attempt_id": "85c1262e1adb4578a9f3fb542d0d1b7e",
+      "label": "yes",
+      "source_sha256": "c25fd2becdc19da8112b7325dbd73ed4e8c7a0f709b9b9129b958221d7ba094c"
+    },
+    {
+      "attempt_id": "86b17aa33f7c46f5aa99a829045b33a9",
+      "label": "goodbye",
+      "source_sha256": "8a3d4730e67c873ac560a64bd0c2107cc0d3bc271a40423a3c276fab591766f9"
+    },
+    {
+      "attempt_id": "872c84eae47348aa9f70b3dbcdd43e9d",
+      "label": "please",
+      "source_sha256": "81946f9d33abb2ff647c94f878283d2083f1b260bcd68d9085f5f3e6360f8ae2"
+    },
+    {
+      "attempt_id": "8857e4755a2642d8a5736de416b6ef00",
+      "label": "other",
+      "source_sha256": "5919a537494b448b80e71022413ca00be505d168df4b62972a22981ce465a9d5"
+    },
+    {
+      "attempt_id": "89a6143384714ae09ff0ebebc8442885",
+      "label": "please",
+      "source_sha256": "63775e5e4f8bb24ff6204143fc067166d018ca203531c08f3ad6730927d22242"
+    },
+    {
+      "attempt_id": "95082945c238499a8738b36d3ba88d2c",
+      "label": "yes",
+      "source_sha256": "e150c03a459830784defead7ccb1649aac23a3a9b868f10145dd422438bc5825"
+    },
+    {
+      "attempt_id": "977829cefe1d413297a6ef27ddf7886a",
+      "label": "goodbye",
+      "source_sha256": "3bc5fcaf1e20d6a7c43de24ac2015b6c03d6c0703e87136d022fbb6c21b4269f"
+    },
+    {
+      "attempt_id": "9a130b93f5cf4e99accb00354f9afb5c",
+      "label": "computer",
+      "source_sha256": "d049454a69cd7afe3aef76404e1721a4ec8299093f7e473cff59a3110bbcd68d"
+    },
+    {
+      "attempt_id": "9df60e8ea54045348e3e1601902864ad",
+      "label": "water",
+      "source_sha256": "97750272dde8455aec31b65cbaf31568ca84d594a185b0ee4331f25ee191fec4"
+    },
+    {
+      "attempt_id": "9ffde1b8a3ff49cfaeb4274c436b77c6",
+      "label": "help",
+      "source_sha256": "d9ec51a2d2af16a8450cdf8d566fd0a18840c16dc48d29017e514f2fb96570e1"
+    },
+    {
+      "attempt_id": "a168faa0d8fd45bfa94dd37639b57c3d",
+      "label": "thanks",
+      "source_sha256": "9edd00cc7bf21e4a2c7f67b31e70c136bf2f1715a6eed66eda9024a06f96e7eb"
+    },
+    {
+      "attempt_id": "a256fdec1da14e7c860f52fde2d2b66d",
+      "label": "help",
+      "source_sha256": "3ecdd9158093bc5a1fadc6c53ac2f278a15329a41211aa638255b06e7e9b98f8"
+    },
+    {
+      "attempt_id": "b1c3fb7f3499428ea81e2fe33a15b866",
+      "label": "goodbye",
+      "source_sha256": "b40ba58081f2def4d8f300e4233b4b4676c5a260729a682ef549b3726b537c5c"
+    },
+    {
+      "attempt_id": "c0a9bf2676604ed1a95936ef6459204c",
+      "label": "water",
+      "source_sha256": "3c16322c7d7abbf54d60f9eb5f47612001dda0a5afcd3890947c05f29528a9ef"
+    },
+    {
+      "attempt_id": "c663e12fb98f4815a7f7af0458a4f382",
+      "label": "no",
+      "source_sha256": "135f352687ca726634c89572e07cdcd1cad6f7b9181fcff6ef9143722528dd02"
+    },
+    {
+      "attempt_id": "c90a84a0df184dc4a4f940012eeb3290",
+      "label": "stop",
+      "source_sha256": "cc4e5754ef8c0d68d114e3bcf76652340a114c6a02d6795da6cdea96023bce14"
+    },
+    {
+      "attempt_id": "cfb88f867f8741eba928ad3698a53a6d",
+      "label": "yes",
+      "source_sha256": "696390dad4845cf3fb210f79090714ca8b894feb8314033a98b8441b43dbcc73"
+    },
+    {
+      "attempt_id": "d353eaae67e74c59ace7867eaa3270ec",
+      "label": "hello",
+      "source_sha256": "749d50606aaa6c59b20fdd1b4f24bb78b843bf9bc4cd1a38009a6a272523b01d"
+    },
+    {
+      "attempt_id": "d5c440d290dd4af398a0c47958f54d2e",
+      "label": "stop",
+      "source_sha256": "38cc7066f235f750ab9192ca3873216a97199343b47f1969f9c18c75afbbbc4a"
+    },
+    {
+      "attempt_id": "dc946d5fd076499c9b5a54bf8f18cec1",
+      "label": "help",
+      "source_sha256": "1eb735b4fa1a894b03f7a350c0eb8c0b43028f78bc5672478f072a6e2162bdbd"
+    },
+    {
+      "attempt_id": "e267385fe75e4422860cfb42b9cb7cd3",
+      "label": "hello",
+      "source_sha256": "218b48e68537a3f47a4693f15be38278d603443d77ddb5b5370b83055e0f7ebb"
+    },
+    {
+      "attempt_id": "e8316db7d54c468ca4c9dad18ec40115",
+      "label": "stop",
+      "source_sha256": "7a598360e2093e842471b841c389341d640203e21d30b886d95942c98a37acea"
+    },
+    {
+      "attempt_id": "ea83b61e2a3b4f8c88fd14a961b55e5d",
+      "label": "goodbye",
+      "source_sha256": "15fdad31e64f5ba9630b40d993fb0ee9b9a6700ce104cd2e189d0bc1da911b3b"
+    },
+    {
+      "attempt_id": "efde8e6b7a3e407799d2e925636802bc",
+      "label": "computer",
+      "source_sha256": "3230bcb73718a9996e651fb5eb38d06b60b3e6c4c49449ef1dd03fbd5c8c6447"
+    },
+    {
+      "attempt_id": "f47211abc1ee4492b5b61e4eaf991be3",
+      "label": "thanks",
+      "source_sha256": "7784ef7bdeabf173fff9b7354a4ce834028c16d72d2a655ba2b548eca887744a"
+    },
+    {
+      "attempt_id": "fe447260d3e24fb8b19a8a01a3dfcc51",
+      "label": "water",
+      "source_sha256": "f8c641e4604ecf384ae43495832b47a2ad51d7c75ffd01867eee27dbc6a64715"
+    }
+  ]
+}
