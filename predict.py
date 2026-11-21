@@ -51,7 +51,7 @@ def main():
                     except ValueError:
                         gate.reset(); latest = "Camera too slow / frame gap"
                     else:
-                        x = stack_sequence([history[int(i)][1] for i in indexes])
+                        x = stack_sequence([history[int(i)][1] for i in indexes], config)
                         scores = run_tflite(interpreter, inputs, outputs, x)
                         best = int(np.argmax(scores)); label, score = labels[best], float(scores[best])
                         latest = f"{label}: {score:.2f}"

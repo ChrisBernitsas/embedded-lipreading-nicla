@@ -1,0 +1,49 @@
+{
+  "selection_criterion": "Highest int8 validation accuracy, lower float validation loss for ties",
+  "candidates": [
+    {
+      "run": "attempt-20261120-cnn",
+      "architecture": "temporal_channel_cnn_spatial",
+      "normalization": "unit",
+      "validation_accuracy": 0.09090909090909091,
+      "validation_loss": 2.398681163787842,
+      "parameters": 30779,
+      "int8_bytes": 38656,
+      "training_seconds": 2.7771588750183582
+    },
+    {
+      "run": "attempt-20261120-cnn-lstm",
+      "architecture": "cnn_lstm",
+      "normalization": "unit",
+      "validation_accuracy": 0.09090909090909091,
+      "validation_loss": 2.397899627685547,
+      "parameters": 28163,
+      "int8_bytes": 169944,
+      "training_seconds": 5.977397792041302
+    },
+    {
+      "run": "attempt-20261120-cnn-standardized",
+      "architecture": "temporal_channel_cnn_spatial",
+      "normalization": "sequence_standardize",
+      "validation_accuracy": 0.2727272727272727,
+      "validation_loss": 2.2356112003326416,
+      "parameters": 30779,
+      "int8_bytes": 38656,
+      "training_seconds": 3.8468607909744605
+    },
+    {
+      "run": "attempt-20261120-lstm-standardized",
+      "architecture": "cnn_lstm",
+      "normalization": "sequence_standardize",
+      "validation_accuracy": 0.030303030303030304,
+      "validation_loss": 2.4194748401641846,
+      "parameters": 28163,
+      "int8_bytes": 169768,
+      "training_seconds": 6.516717292019166
+    }
+  ],
+  "selected_run": "attempt-20261120-cnn-standardized",
+  "selected_model_sha256": "c3b262d491b2599f4f611ab7f073b19f6c5a3815391cc61009581b049c725144",
+  "test_evaluation_status_at_selection": "Not scored on the new 44-attempt split",
+  "limits": "Same speakers/sessions appear across this attempt split; clips used in earlier development. This is a development benchmark, not a fresh final generalization test."
+}

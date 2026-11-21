@@ -58,6 +58,38 @@ Close Zoom/FaceTime if they hold the camera. Use `--camera 1` if the wrong camer
 
 ## 1. Pilot collection
 
+Latest local comparison (November 20): `experiments/model-comparison-20261120/`.
+An 80% development / 20% test attempt split gives 143 training, 33 validation,
+and 44 test clips. Test allocation is balanced within each speaker/class. This
+measures new attempts from represented speakers/sessions, not new-speaker accuracy.
+The same recordings have been used in earlier development, so this is not a fresh
+final test. CNN and small CNN+LSTM variants were compared using validation only.
+The best candidate was the CNN with per-sequence brightness/contrast normalization:
+9/33 (27.3%) validation and, after freezing selection, 8/44 (18.2%) test.
+The normalized CNN+LSTM scored 1/33 validation and was not selected. A separate
+speaker-disjoint normalized CNN check scored 5/55 on Chris, with Charles/Michelle
+for training. These results do not meet our goal and should not be deployed.
+All experiments and selection criteria are preserved; no test-based retuning.
+
+Reproduce into new output directories (commands preserve old results):
+
+```sh
+python resplit.py --source data/processed-20261120-foreground-v4 \
+  --output data/attempt-normalized --normalization sequence_standardize
+python train.py --dataset data/attempt-normalized --output artifacts/cnn-normalized \
+  --architecture spatial --epochs 200 --batch-size 11 --patience 60
+python train.py --dataset data/attempt-normalized --output artifacts/lstm-normalized \
+  --architecture cnn_lstm --epochs 200 --batch-size 11 --patience 60
+```
+
+`resplit.py` reuses reviewed pixel sequences unchanged, writes a new split manifest,
+and records provenance. For the unnormalized comparison omit `--normalization`.
+Sequence normalization subtracts each clip/window's mean and divides by its standard
+deviation (floor 0.05), using the same shared code in training and laptop prediction.
+The LSTM shares one CNN across frames and uses a fixed, unrolled 16-step LSTM for
+builtin full-int8 TFLite export. Export success does not verify Nicla compatibility,
+RAM, camera processing, or speed. Current best output is a development artifact.
+
 November 20 update: all 220 clips from four speakers now pass v4 preprocessing.
 Foreground selection plus a second detector recovered background-face and transient
 detection failures. All 220 original clips were reviewed via five sampled frames,

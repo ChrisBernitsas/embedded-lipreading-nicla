@@ -256,3 +256,51 @@ def test_fallback_can_acquire_face_but_blank_first_frame_cannot_be_held():
     assert cropper.fallback_face_frames == 1
     cropper.reset();cropper.fallback_detector = Detector([])
     assert cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=0.) == (None, None)
+
+
+def test_speaker_attempt_split_holds_whole_clips_and_represents_every_speaker():
+    from collections import Counter
+    rows = [{'attempt_id': f'{s}-{label}-{i}', 'speaker': s, 'session': 'one', 'label': label}
+            for s in ['a', 'b', 'c', 'd'] for label in range(11) for i in range(5)]
+    result = split_records(rows, 'speaker-attempt')
+    assert Counter(r['split'] for r in result) == {'train': 143, 'validation': 33, 'test': 44}
+    assert len({r['attempt_id'] for r in result}) == 220
+    for speaker in ['a', 'b', 'c', 'd']:
+        assert Counter(r['label'] for r in result if r['speaker'] == speaker and r['split'] == 'test') == dict.fromkeys(range(11), 1)
+    assert len({r['speaker'] for r in result if r['split'] == 'train'}) == 4
+
+
+def test_sequence_normalization_preserves_timing_and_brightness_offset_invariance():
+    frames=np.arange(16*8*8,dtype=np.uint16).reshape(16,8,8)%100+50
+    frames=frames.astype(np.uint8)
+    config={'input_normalization':'sequence_standardize'}
+    a=stack_sequence(frames,config);b=stack_sequence(frames+20,config)
+    np.testing.assert_allclose(a,b,atol=2e-6)
+    assert abs(a.mean())<1e-5 and abs(a.std()-1)<1e-5
+    assert stack_sequence(np.zeros_like(frames),config).max()==0
+    with pytest.raises(ValueError):stack_sequence(frames,{'input_normalization':'bad'})
+
+
+def test_resplit_preserves_sources_and_freezes_the_same_assignments(tmp_path):
+    from resplit import resplit
+    from lipread.common import configuration_hash
+    source=tmp_path/'source';(source/'sequences').mkdir(parents=True)
+    config=load_config();rows=[]
+    for speaker in ['a','b','c','d']:
+        for label in ['hello','other']:
+            for i in range(5):
+                key=f'{speaker}-{label}-{i}';sequence=f'sequences/{key}.npz'
+                np.savez_compressed(source/sequence,frames=np.full((16,32,64),i,np.uint8))
+                rows.append({'attempt_id':key,'speaker':speaker,'session':'one','label':label,
+                             'source_sha256':key,'sequence':sequence})
+    manifest={'config':config,'config_sha256':configuration_hash(config),'records':rows,'split_by':'speaker'}
+    text=json.dumps(manifest);(source/'manifest.json').write_text(text)
+    resplit(source,tmp_path/'unit')
+    resplit(source,tmp_path/'normalized',normalization='sequence_standardize')
+    unit=json.loads((tmp_path/'unit/manifest.json').read_text())
+    normalized=json.loads((tmp_path/'normalized/manifest.json').read_text())
+    assert unit['records']==normalized['records']
+    assert unit['config_sha256']!=normalized['config_sha256']
+    assert (source/'manifest.json').read_text()==text
+    assert (source/rows[0]['sequence']).read_bytes()==(tmp_path/'normalized'/rows[0]['sequence']).read_bytes()
+    with pytest.raises(ValueError):resplit(source,tmp_path/'unit')

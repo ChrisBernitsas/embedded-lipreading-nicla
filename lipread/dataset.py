@@ -119,7 +119,30 @@ def split_records(records, mode="session", seed=42):
     if not records:
         raise ValueError("No accepted recordings to split")
     rng = random.Random(seed)
-    if mode == "attempt":
+    if mode == "speaker-attempt":
+        # Hold out 20% of attempts within each speaker/class, then reserve
+        # validation within the remaining development data. Speakers overlap.
+        groups = {}
+        for record in records:
+            groups.setdefault((record["speaker"], record["label"]), []).append(record)
+        development = {}
+        for key, rows in sorted(groups.items()):
+            rows = sorted(rows, key=lambda r: r["attempt_id"])
+            if len(rows) < 5:
+                raise ValueError("Need >=5 attempts per speaker/class for speaker-attempt split")
+            rng.shuffle(rows)
+            test_n = max(1, round(len(rows) * .2))
+            for i, row in enumerate(rows):
+                if i < test_n:
+                    row["split"] = "test"
+                else:
+                    development.setdefault(row["label"], []).append(row)
+        for label, rows in sorted(development.items()):
+            rng.shuffle(rows)
+            val_n = max(1, round(len(rows) * .2))
+            for i, row in enumerate(rows):
+                row["split"] = "validation" if i < val_n else "train"
+    elif mode == "attempt":
         groups = {}
         for record in records:
             groups.setdefault(record["label"], []).append(record)

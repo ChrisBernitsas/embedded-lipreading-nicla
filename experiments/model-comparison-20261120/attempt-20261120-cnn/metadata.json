@@ -1,0 +1,82 @@
+{
+  "config": {
+    "words": [
+      "hello",
+      "goodbye",
+      "yes",
+      "no",
+      "please",
+      "thanks",
+      "help",
+      "stop",
+      "water",
+      "computer"
+    ],
+    "other_label": "other",
+    "clip_seconds": 2.0,
+    "sequence_frames": 16,
+    "preprocessing_version": 4,
+    "face_selection": "foreground",
+    "face_detector_fallback": true,
+    "face_hold_seconds": 0.2,
+    "image_width": 64,
+    "image_height": 32,
+    "mouth_box": [
+      0.18,
+      0.64,
+      0.64,
+      0.3
+    ],
+    "crop_smoothing_seconds": 0.15,
+    "camera_width": 640,
+    "camera_height": 480,
+    "camera_fps": 30,
+    "min_face_pixels": 80,
+    "seed": 42,
+    "stride_seconds": 0.25,
+    "confidence_threshold": 0.8,
+    "matching_predictions": 2,
+    "holdoff_seconds": 2.0
+  },
+  "config_sha256": "7915a8894b6c0e367a1cfa1f89373af313d70b9a22232967c2cc89002c128382",
+  "dataset_manifest_sha256": "f19d9aa81c73336664bde81b7a7c9e743a50c117f2ee9fb81cd2a0b358fe7d5d",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "architecture": "temporal_channel_cnn_spatial",
+  "training": {
+    "max_epochs": 200,
+    "batch_size": 11,
+    "patience": 60,
+    "learning_rate": 0.001,
+    "seed": 42
+  },
+  "parameters": 30779,
+  "int8_bytes": 38656,
+  "epochs_completed": 63,
+  "training_seconds": 2.7771588750183582,
+  "tensorflow_devices": [
+    "/physical_device:CPU:0"
+  ],
+  "float_validation": {
+    "accuracy": 0.09090909361839294,
+    "loss": 2.398681163787842
+  },
+  "float_train": {
+    "accuracy": 0.09090909361839294,
+    "loss": 2.3978004455566406
+  },
+  "int8_validation_accuracy": 0.09090909090909091,
+  "test_evaluated": false,
+  "nicla_deployment_verified": false
+}

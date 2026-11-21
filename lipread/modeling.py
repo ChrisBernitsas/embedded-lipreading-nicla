@@ -14,7 +14,7 @@ def load_split(dataset, manifest, split):
     xs, ys = [], []
     for row in rows:
         with np.load(Path(dataset) / row["sequence"], allow_pickle=False) as data:
-            xs.append(stack_sequence(data["frames"]))
+            xs.append(stack_sequence(data["frames"], manifest["config"]))
         ys.append(labels.index(row["label"]))
     return np.stack(xs), np.array(ys), rows
 
@@ -23,6 +23,26 @@ def build_model(config, count, architecture="pooled"):
     import tensorflow as tf
     height, width = image_shape(config)
     frames = config["sequence_frames"]
+    if architecture == "cnn_lstm":
+        frame_encoder = tf.keras.Sequential([
+            tf.keras.layers.Input((height, width, 1)),
+            tf.keras.layers.Conv2D(8, 3, strides=2, padding="same", activation="relu"),
+            tf.keras.layers.Conv2D(16, 3, strides=2, padding="same", activation="relu"),
+            tf.keras.layers.Conv2D(24, 3, strides=2, padding="same", activation="relu"),
+            tf.keras.layers.Flatten(),
+            tf.keras.layers.Dense(24, activation="relu"),
+        ], name="shared_frame_encoder")
+        return tf.keras.Sequential([
+            tf.keras.layers.Input((height, width, frames)),
+            tf.keras.layers.Permute((3, 1, 2)),
+            tf.keras.layers.Reshape((frames, height, width, 1)),
+            tf.keras.layers.TimeDistributed(frame_encoder),
+            # Fixed sequence length permits builtin TFLite operations without
+            # TensorList/Flex runtime dependencies. Board cost remains unverified.
+            tf.keras.layers.LSTM(24, unroll=True),
+            tf.keras.layers.Dropout(.25),
+            tf.keras.layers.Dense(count, activation="softmax"),
+        ], name="cnn_lstm")
     if architecture not in {"pooled", "spatial"}:
         raise ValueError("Unknown architecture")
     # Temporal order is represented by separate input channels, not a still image.

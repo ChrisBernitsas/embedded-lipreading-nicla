@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-20",
+  "data": "220 real clips, four speakers, ten target words plus other",
+  "split": {
+    "train": 143,
+    "validation": 33,
+    "test": 44
+  },
+  "split_scope": "80% development and 20% test, complete attempts stratified by speaker/class. 33 of 176 development clips reserved for validation. Same speakers/sessions across splits. Not a fresh final test: these recordings were used during prior development.",
+  "model_selection": "Four candidates (CNN/CNN+LSTM, each unit-scaled/sequence-standardized) compared on validation only; winner frozen in selection-before-test.json before scoring 44 test clips. No further model tuning after the test.",
+  "winner": "attempt-20261120-cnn-standardized",
+  "validation_correct": 9,
+  "validation_total": 33,
+  "test_correct": 8,
+  "test_total": 44,
+  "unseen_speaker_diagnostic": {
+    "train_speakers": [
+      "charles",
+      "michelle"
+    ],
+    "validation_speaker": "chris",
+    "correct": 5,
+    "total": 55,
+    "test_scored": false
+  },
+  "normalization": "For each clip or rolling window: grayscale/255, subtract its mean, divide by max(std,0.05). Same shared function in training and laptop inference. Does not use labels or any other clip.",
+  "model": "30,779 parameters, 38,656-byte full-int8 model. CNN+LSTM has 28,163 parameters but static unrolling makes its export about 170 kB; not selected.",
+  "status": "Experimental, unsuitable for deployment. Further data/model work needed; no Edge Impulse training or on-board testing.",
+  "checks": "33 passed including CNN+LSTM full-int8 builtin export, split immutability, normalization invariance, face selection and temporal sampling."
+}

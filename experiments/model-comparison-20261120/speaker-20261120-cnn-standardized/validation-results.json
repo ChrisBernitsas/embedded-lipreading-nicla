@@ -1,0 +1,538 @@
+{
+  "split": "validation",
+  "unit": "complete word attempt",
+  "split_by": "speaker",
+  "labels": [
+    "hello",
+    "goodbye",
+    "yes",
+    "no",
+    "please",
+    "thanks",
+    "help",
+    "stop",
+    "water",
+    "computer",
+    "other"
+  ],
+  "attempts": 55,
+  "accuracy": 0.09090909090909091,
+  "confusion_counts_actual_rows": [
+    [
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "precision": [
+    0.0,
+    0.0,
+    0.06896551724137931,
+    0.11538461538461539,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "recall": [
+    0.0,
+    0.0,
+    0.4,
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "f1": [
+    0.0,
+    0.0,
+    0.1176470588235294,
+    0.1935483870967742,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "laptop_inference_ms_mean": 0.07352880413898012,
+  "predictions": [
+    {
+      "attempt_id": "0d504c6832a74d1ca7780e2b657cec6b",
+      "actual": "thanks",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "114360c290674305b0816f50980ac03a",
+      "actual": "hello",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "1293841bf7f94e49b266c436f37a71b2",
+      "actual": "help",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "1ce20416207a471db702558f64b32cfe",
+      "actual": "please",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "24ce244d85624c8dafc01e3b87527114",
+      "actual": "thanks",
+      "predicted": "no",
+      "confidence": 0.1171875
+    },
+    {
+      "attempt_id": "26f606c739184098924b8b8cafc1e1f2",
+      "actual": "computer",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "315775286ab8460d8a368ccfa18b4fb8",
+      "actual": "thanks",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "31b2b3fa451d47859f6ab66135de761f",
+      "actual": "stop",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "37fa96e1ac9d4ce48f5983e3916570b0",
+      "actual": "water",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "3fdd8a1fa9544ab5a8d15c78da06815f",
+      "actual": "thanks",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "46badc4584864486bc08d7949766a0f9",
+      "actual": "please",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "4f1dce798de643898cfd2abdd369ec2f",
+      "actual": "help",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "5f1f76c176e9482aa602837e4d274d15",
+      "actual": "yes",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "6feb771dbe6d4a9ba59963e9a2adb02b",
+      "actual": "computer",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "73c822bcbf224fe499e128c098229fd7",
+      "actual": "please",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "74d77d5f109d499699b2b70d9adc7468",
+      "actual": "no",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "75af11458ef04f39b7a6d9c387cb4be4",
+      "actual": "water",
+      "predicted": "no",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "78caeab222b34c5f9c0c9928f1fe3f91",
+      "actual": "goodbye",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "7ea25cb267a04bc597e30a972dd2e583",
+      "actual": "water",
+      "predicted": "yes",
+      "confidence": 0.1015625
+    },
+    {
+      "attempt_id": "8f3d15c610a244ac9834037b677f333f",
+      "actual": "water",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "9937e39ff6ac40e89b05fd2d91f0c300",
+      "actual": "goodbye",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "9a7ef29d429a428a89ac978e051f0ab7",
+      "actual": "hello",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "9b90185b25c642ab8a66fbf78963f69b",
+      "actual": "help",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "9ccd727283af43a78c3ae166431895b9",
+      "actual": "hello",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "9dc2b7ad67f5470bba51f1c7216b6516",
+      "actual": "stop",
+      "predicted": "no",
+      "confidence": 0.1171875
+    },
+    {
+      "attempt_id": "9ea8a61dcae14e0bb55833dd0c1b733b",
+      "actual": "yes",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "9f30888cbdac4937ae83420d40ea264c",
+      "actual": "other",
+      "predicted": "no",
+      "confidence": 0.1171875
+    },
+    {
+      "attempt_id": "a8143ec625524b81becfbe4f7fa91fe4",
+      "actual": "stop",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "a8fa7aac0b4b4f52bbba5682c4229bc1",
+      "actual": "other",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "affc86a33b7a48a69d7d9a90ede2ae48",
+      "actual": "please",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "b15937d9240849adae80627350c427c7",
+      "actual": "water",
+      "predicted": "yes",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "b1ad28ea64cd4666975fad5b3824d4f9",
+      "actual": "stop",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "b480e04f24a4429d81f5a8f5b6540883",
+      "actual": "yes",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "b79b431d5a564e0298b7abda3a4e82c2",
+      "actual": "stop",
+      "predicted": "yes",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "c1d476f29e464cc4a6e7deae0b9d3af9",
+      "actual": "goodbye",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "c3064a29aa9944d9ae209124d3246536",
+      "actual": "no",
+      "predicted": "yes",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "c4d6b3d938f94aab95ca27bd143f756f",
+      "actual": "computer",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "c63319f315b84d159be51374013fab1f",
+      "actual": "no",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "d8538817d92c465a86134799319f0733",
+      "actual": "computer",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "db52ca73fcec4f14a5eaf8c5e7bab34c",
+      "actual": "yes",
+      "predicted": "no",
+      "confidence": 0.1171875
+    },
+    {
+      "attempt_id": "dd33aff8738f4b5f9f0da9943ce81784",
+      "actual": "help",
+      "predicted": "no",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "dfdeb343006e4ee8afd6053069e25eb4",
+      "actual": "yes",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "e0541ace903d420281b36ffeeb93bebd",
+      "actual": "other",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "e0b60e4bc4da41ba96224e7d37aba5ae",
+      "actual": "hello",
+      "predicted": "no",
+      "confidence": 0.1171875
+    },
+    {
+      "attempt_id": "e204447355034b07970c13d5693ede1c",
+      "actual": "other",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "e7d55467c5234887bb88870fdfd3487b",
+      "actual": "help",
+      "predicted": "yes",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "e8c55ac3b755464abfb808e3d9d99c18",
+      "actual": "thanks",
+      "predicted": "yes",
+      "confidence": 0.11328125
+    },
+    {
+      "attempt_id": "ecc580b0c32740a8ab141e6a2831a7a2",
+      "actual": "hello",
+      "predicted": "yes",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "ed13aa6f9b7846caa289e00ff556ff68",
+      "actual": "goodbye",
+      "predicted": "no",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "ef69b69685204db78dc6d25ca7598da0",
+      "actual": "computer",
+      "predicted": "no",
+      "confidence": 0.10546875
+    },
+    {
+      "attempt_id": "f1947b0627594a2eb8b1d55bfff7aef5",
+      "actual": "goodbye",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "f28f6685786947f7959fc97dddb42c38",
+      "actual": "no",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "fc3e22c5794144ebb8d93e4089159be4",
+      "actual": "other",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "fefbac75a6944eb59c67a8f1cea0e7b4",
+      "actual": "no",
+      "predicted": "no",
+      "confidence": 0.109375
+    },
+    {
+      "attempt_id": "ff6321a630314b19aa1314b5461259b9",
+      "actual": "please",
+      "predicted": "yes",
+      "confidence": 0.11328125
+    }
+  ],
+  "note": "Clip evaluation does not measure continuous-stream false triggers or Nicla latency."
+}

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 
-@pytest.mark.parametrize("architecture", ["pooled", "spatial"])
+@pytest.mark.parametrize("architecture", ["pooled", "spatial", "cnn_lstm"])
 def test_int8_export_has_no_runtime_variable_initialization(tmp_path, architecture):
     tf = pytest.importorskip("tensorflow")
     from lipread.common import load_config

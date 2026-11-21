@@ -179,12 +179,18 @@ class MouthCropper:
         return fit_mouth(roi, self.config), (x1, y1, x2, y2)
 
 
-def stack_sequence(frames):
+def stack_sequence(frames, config=None):
     """[time,height,width] uint8 -> [height,width,time] float32 in [0,1]."""
     array = np.asarray(frames)
     if array.ndim != 3:
         raise ValueError("Expected grayscale frame sequence")
-    return np.moveaxis(array, 0, -1).astype(np.float32) / 255.0
+    x = np.moveaxis(array, 0, -1).astype(np.float32) / 255.0
+    mode = (config or {}).get("input_normalization", "unit")
+    if mode == "sequence_standardize":
+        x = (x - x.mean()) / max(float(x.std()), .05)
+    elif mode != "unit":
+        raise ValueError("Unknown input normalization")
+    return x
 
 
 def configuration_hash(config):

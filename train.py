@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/baseline")
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--architecture", choices=["pooled", "spatial"], default="spatial")
+    parser.add_argument("--architecture", choices=["pooled", "spatial", "cnn_lstm"], default="spatial")
     parser.add_argument("--patience", type=int, default=25)
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.patience < 1:
@@ -63,7 +63,7 @@ def main():
     write_json(args.output / "metadata.json", {
         "config": config, "config_sha256": manifest["config_sha256"],
         "dataset_manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-        "labels": manifest["labels"], "architecture": "temporal_channel_cnn_" + args.architecture,
+        "labels": manifest["labels"], "architecture": model.name,
         "training": {"max_epochs": args.epochs, "batch_size": args.batch_size,
                      "patience": args.patience, "learning_rate": .001, "seed": config["seed"]},
         "parameters": model.count_params(), "int8_bytes": len(binary),
