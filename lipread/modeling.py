@@ -112,15 +112,3 @@ def run_tflite(interpreter, input_info, output_info, x):
     interpreter.set_tensor(input_info["index"], quantize_input(x[None], input_info))
     interpreter.invoke()
     return dequantize_output(interpreter.get_tensor(output_info["index"])[0], output_info)
-
-
-def load_predictor(directory):
-    directory = Path(directory)
-    metadata = json.loads((directory/'metadata.json').read_text())
-    if metadata.get('inference_backend') == 'keras':
-        from . import research_model  # Register the custom shared frame encoder.
-        import tensorflow as tf
-        model = tf.keras.models.load_model(directory/'model.keras', compile=False)
-        return metadata, lambda x: model(x[None], training=False).numpy()[0]
-    interpreter, inputs, outputs = open_tflite(directory/metadata.get('model_filename', 'model-int8.tflite'))
-    return metadata, lambda x: run_tflite(interpreter, inputs, outputs, x)
