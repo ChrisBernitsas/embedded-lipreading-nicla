@@ -83,11 +83,42 @@ class MouthCropper:
         self.detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
         if self.detector.empty():
             raise RuntimeError("OpenCV face detector could not be loaded")
+        self.fallback_detector = None
+        if config.get("face_detector_fallback", False):
+            self.fallback_detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_alt2.xml")
+            if self.fallback_detector.empty():
+                raise RuntimeError("Fallback face detector could not be loaded")
         self.reset()
 
     def reset(self):
         self.face = None
         self.last_time = None
+        self.background_face_frames = 0
+        self.held_face_frames = 0
+        self.fallback_face_frames = 0
+        self.last_detection_time = None
+
+    def select_face(self, boxes):
+        """Acquire a dominant foreground face, then stay with that face."""
+        boxes = np.asarray(boxes, dtype=float).reshape(-1, 4)
+        if not len(boxes):
+            return None
+        if self.config.get("face_selection", "single") == "single":
+            return boxes[0] if len(boxes) == 1 else None
+        if self.face is not None:
+            center = self.face[:2] + self.face[2:] / 2
+            areas = boxes[:, 2] * boxes[:, 3]
+            ratio = areas / (self.face[2] * self.face[3])
+            distance = np.linalg.norm(boxes[:, :2] + boxes[:, 2:] / 2 - center, axis=1) / self.face[2]
+            candidates = np.flatnonzero((distance <= .35) & (ratio >= .5) & (ratio <= 2))
+            # Ambiguous matching faces must not silently replace the speaker.
+            return boxes[candidates[0]] if len(candidates) == 1 else None
+        order = np.argsort(boxes[:, 2] * boxes[:, 3])[::-1]
+        if len(order) > 1:
+            areas = boxes[:, 2] * boxes[:, 3]
+            if areas[order[0]] < 1.5 * areas[order[1]]:
+                return None
+        return boxes[order[0]]
 
     def crop(self, frame, timestamp=None):
         if frame is None or frame.size == 0:
@@ -98,11 +129,31 @@ class MouthCropper:
             gray, scaleFactor=1.1, minNeighbors=5,
             minSize=(self.config["min_face_pixels"],) * 2,
         )
-        # Reject multiple faces rather than silently switching speakers.
-        if len(boxes) != 1:
+        face = self.select_face(boxes)
+        if face is None and self.fallback_detector is not None:
+            minimum = self.config["min_face_pixels"]
+            if self.face is not None:
+                minimum = max(minimum, int(min(self.face[2:]) * .7))
+            alternatives = self.fallback_detector.detectMultiScale(
+                cv2.equalizeHist(gray), scaleFactor=1.05, minNeighbors=5,
+                minSize=(minimum, minimum),
+            )
+            face = self.select_face(alternatives)
+            if face is not None:
+                boxes = alternatives
+                self.fallback_face_frames += 1
+        detected = face is not None
+        if (not detected and self.face is not None and timestamp is not None
+                and self.last_detection_time is not None
+                and 0 < timestamp - self.last_detection_time <= self.config.get("face_hold_seconds", 0)):
+            # Crop the CURRENT image at the last known box, never repeat an old image.
+            face = self.face.copy()
+            self.held_face_frames += 1
+        if face is None:
             self.reset()
             return None, None
-        face = np.asarray(boxes[0], dtype=float)
+        if len(boxes) > 1:
+            self.background_face_frames += 1
         tau = self.config.get("crop_smoothing_seconds", 0)
         if tau > 0 and timestamp is not None and self.face is not None and self.last_time is not None:
             dt = timestamp - self.last_time
@@ -116,6 +167,8 @@ class MouthCropper:
             alpha = 1 - math.exp(-dt / tau)
             face = self.face + alpha * (face - self.face)
         self.face, self.last_time = face, timestamp
+        if detected:
+            self.last_detection_time = timestamp
         x, y, w, h = face
         rx, ry, rw, rh = self.config["mouth_box"]
         x1, y1 = int(x + rx * w), int(y + ry * h)

@@ -163,7 +163,7 @@ def test_crop_smoothing_resets_and_rejects_large_jumps():
         box = (100, 100, 200, 200)
         def detectMultiScale(self, *args, **kwargs):
             return [] if self.box is None else [self.box]
-    cropper = MouthCropper(load_config())
+    cropper = MouthCropper(load_config() | {"face_detector_fallback": False, "face_hold_seconds": 0})
     cropper.detector = Detector()
     frame = np.zeros((480, 640, 3), np.uint8)
     first, box1 = cropper.crop(frame, timestamp=0.)
@@ -198,3 +198,61 @@ def test_prepared_sequence_uses_same_frame_tracking_as_live(monkeypatch):
     history = [live_cropper.crop(frame, timestamp=float(t))[0] for frame, t in zip(frames, times)]
     np.testing.assert_array_equal(actual, np.stack(history)[sample_indices(times, config)])
     assert prepared_cropper.detector.calls > config['sequence_frames']
+
+
+def test_foreground_selection_ignores_smaller_background_face():
+    cropper = MouthCropper(load_config())
+    foreground = [150, 70, 240, 240]
+    background = [25, 80, 90, 90]
+    np.testing.assert_array_equal(cropper.select_face([background, foreground]), foreground)
+    cropper.face = np.array(foreground, dtype=float)
+    np.testing.assert_array_equal(cropper.select_face([foreground, background]), foreground)
+    assert cropper.select_face([background]) is None
+
+
+def test_foreground_selection_rejects_ambiguous_initial_people():
+    cropper = MouthCropper(load_config())
+    assert cropper.select_face([[50, 50, 200, 200], [320, 50, 190, 190]]) is None
+    legacy = MouthCropper(load_config() | {'face_selection': 'single'})
+    assert legacy.select_face([[150, 70, 240, 240], [25, 80, 90, 90]]) is None
+
+
+def test_background_faces_are_recorded_without_switching_speaker():
+    class Detector:
+        def detectMultiScale(self, *args, **kwargs):
+            return [[20, 20, 90, 90], [150, 70, 240, 240]]
+    cropper = MouthCropper(load_config())
+    cropper.detector = Detector()
+    crop, _ = cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=0)
+    assert crop is not None
+    assert cropper.background_face_frames == 1
+    cropper.reset()
+    assert cropper.background_face_frames == 0
+
+
+def test_brief_detection_loss_uses_current_frame_and_expires():
+    class Detector:
+        boxes = [[150, 70, 240, 240]]
+        def detectMultiScale(self, *args, **kwargs):
+            return self.boxes
+    cropper = MouthCropper(load_config() | {'face_detector_fallback': False})
+    cropper.detector = Detector()
+    first, _ = cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=0.)
+    cropper.detector.boxes = []
+    held, _ = cropper.crop(np.full((480, 640, 3), 150, np.uint8), timestamp=.1)
+    assert first.mean() == 0 and held.mean() == 150
+    assert cropper.held_face_frames == 1
+    assert cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=.21) == (None, None)
+
+
+def test_fallback_can_acquire_face_but_blank_first_frame_cannot_be_held():
+    class Detector:
+        def __init__(self, boxes):self.boxes = boxes
+        def detectMultiScale(self, *args, **kwargs):return self.boxes
+    cropper = MouthCropper(load_config())
+    cropper.detector = Detector([])
+    cropper.fallback_detector = Detector([[150, 70, 240, 240]])
+    assert cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=0.)[0] is not None
+    assert cropper.fallback_face_frames == 1
+    cropper.reset();cropper.fallback_detector = Detector([])
+    assert cropper.crop(np.zeros((480, 640, 3), np.uint8), timestamp=0.) == (None, None)

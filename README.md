@@ -58,6 +58,18 @@ Close Zoom/FaceTime if they hold the camera. Use `--camera 1` if the wrong camer
 
 ## 1. Pilot collection
 
+November 20 update: all 220 clips from four speakers now pass v4 preprocessing.
+Foreground selection plus a second detector recovered background-face and transient
+detection failures. All 220 original clips were reviewed via five sampled frames,
+and every prepared 16-frame mouth preview was visually checked. This checks crop
+visibility, not independent word-label transcription. No source clips were changed.
+The speaker-disjoint baseline uses Charles/Michelle for training (110), Chris for
+validation (55), and Jason for a reserved development test (55). Both early-stop
+and extended runs score 9.1% validation; the longer run overfits training without
+generalizing to Chris. This is harder than the earlier same-speaker pilot and is
+not evidence of a usable live model. Jason's old clips are not a fresh final test.
+See `experiments/four-speaker-20261120/` for frozen data assignments and evidence.
+
 ```sh
 python collect.py --speaker chris --session day1 --repetitions 5
 ```
@@ -96,17 +108,29 @@ Do not make the repository or participant recordings public without consent.
 python prepare.py --split-by session
 ```
 
-Default processing: one frontal face detected with OpenCV, a proportional lower-face
+Default processing: a foreground frontal face detected with OpenCV, a proportional lower-face
 mouth box, grayscale, 64×32, 16 chronological frames sampled at 8 Hz over two seconds.
 Version 2 smooths the face box with a 150 ms time constant on every source frame,
 then resizes without stretching the mouth, padding narrow margins with edge pixels.
 It keeps the full lips and nearby context; it does not mask out the lip outline.
-Missing/multiple faces or a large head jump reset tracking. Preparation rejects
+Version 3 acquires the largest face only when its area is at least 1.5 times the
+next face's area, then follows the matching position and scale. Smaller background
+faces are ignored and their frame count is saved in the manifest. If the foreground
+face disappears, the cropper rejects the frame rather than switching to a smaller
+background person. Similar-size people at acquisition remain ambiguous.
+Missing/ambiguous foreground faces or a large head jump reset tracking. Preparation rejects
 attempts with these interruptions; live inference clears its rolling window.
 Collection preview and live inference use the same cropper. The preview is guidance;
 raw videos are always saved so preprocessing can be revised without rerecording.
-This is an estimated mouth region, not anatomical lip landmarks. No face, multiple
-faces, bad timing, insufficient duration, or duplicate source content is rejected.
+This is an estimated mouth region, not anatomical lip landmarks. Missing or ambiguous
+foreground faces, bad timing, insufficient duration, or duplicate source content are rejected.
+Existing model configurations without `face_selection` retain the old single-face rule.
+Version 4 retries failed detection using a second face cascade with contrast
+equalization. After acquiring a face, it can reuse its position for at most 0.2 s
+from the last successful detection, cropping the current frame rather than
+repeating old pixels. Fallback and held-box frame counts are saved per attempt.
+Long detection loss still rejects the clip. This shared behavior also applies to
+the laptop preview/predictor; its cost and availability on the board remain unverified.
 Review `data/processed/previews/` visually and `rejected.json` before training.
 The `mouth_box` ratios in `config.json` can be adjusted during the pilot. If you change
 preprocessing, regenerate the entire dataset into a NEW output directory and retrain.

@@ -33,7 +33,7 @@ or train automatically.
 | Originals | Save full-face MP4 and matching JSON, no audio | Cropping can be revised without rerecording |
 | Labels | Ten target words plus `other`; one word attempt per clip | Frames from one attempt form one example |
 | Metadata | Attempt UUID, speaker, session and actual capture timestamps | Trace recordings and prevent mixed splits |
-| Detection | Require one frontal face | Avoid switching speakers or accepting empty scenes |
+| Detection | Acquire a clearly largest foreground face, then match its position and scale; record frames with ignored background faces | Follow the person in front without switching to background people |
 | Stability | Smooth face position/size with a 150 ms time constant | Reduce detector jitter without tracking individual lips |
 | Mouth region | Proportional lower-face rectangle with surrounding context | Keep the complete lips visible without a tight dynamic lip mask |
 | Resize | Fit to 64 × 32; preserve proportions and pad narrow margins | Avoid stretching the mouth into a square |
@@ -41,7 +41,7 @@ or train automatically.
 | Time | Sample 16 ordered frames at 8 Hz over the original two-second window | Preserve sequence order and real elapsed time |
 | Storage | uint8 sequences and chronological preview grids | Inspect and reuse the same processed inputs |
 | Later normalization | Divide grayscale values by 255 at the shared input step | Use the same numeric input scale in training and prediction |
-| Invalid input | Reject timing gaps, missing/multiple faces, large head jumps and duplicate sources | Avoid silently manufacturing valid-looking examples |
+| Invalid input | Reject timing gaps, missing/ambiguous foreground faces, large head jumps and duplicate sources | Avoid silently manufacturing valid-looking examples |
 
 The dimensions and crop ratios are prototype choices, not an established optimum.
 The proportional crop is suitable for our current frontal recordings. It must be

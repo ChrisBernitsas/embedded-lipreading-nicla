@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -36,11 +37,13 @@ def main():
     model.summary()
     args.output.mkdir(parents=True)
     # Choose weights on validation only. The test split is never loaded here.
+    fit_start = time.perf_counter()
     history = model.fit(x, y, validation_data=(xv, yv), epochs=args.epochs,
                         batch_size=args.batch_size, callbacks=[
         tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=args.patience, restore_best_weights=True),
         tf.keras.callbacks.CSVLogger(str(args.output / "history.csv")),
     ], verbose=2)
+    training_seconds = time.perf_counter() - fit_start
     model.save(args.output / "model.keras")
     float_metrics = model.evaluate(xv, yv, verbose=0, return_dict=True)
     train_metrics = model.evaluate(x, y, verbose=0, return_dict=True)
@@ -65,6 +68,8 @@ def main():
                      "patience": args.patience, "learning_rate": .001, "seed": config["seed"]},
         "parameters": model.count_params(), "int8_bytes": len(binary),
         "epochs_completed": len(history.history["loss"]),
+        "training_seconds": training_seconds,
+        "tensorflow_devices": [device.name for device in tf.config.list_physical_devices()],
         "float_validation": {k: float(v) for k, v in float_metrics.items()},
         "float_train": {k: float(v) for k, v in train_metrics.items()},
         "int8_validation_accuracy": float(np.mean(np.array(predictions) == yv)),

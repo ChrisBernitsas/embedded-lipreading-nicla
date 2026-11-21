@@ -81,9 +81,12 @@ def process_record(record, config, cropper):
     for i in indexes:
         crop, _ = cropper.crop(frames[i], timestamp=float(times[i]))
         if crop is None:
-            raise ValueError(f"Exactly one stable frontal face required at frame {i}")
+            raise ValueError(f"Stable unambiguous foreground face required at frame {i}")
         if i in selected_set:
             crops.append(crop)
+    record["background_face_frames"] = getattr(cropper, "background_face_frames", 0)
+    record["held_face_frames"] = getattr(cropper, "held_face_frames", 0)
+    record["fallback_face_frames"] = getattr(cropper, "fallback_face_frames", 0)
     return np.stack(crops)
 
 

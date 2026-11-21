@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-20",
+  "clips": 220,
+  "speakers": 4,
+  "clips_per_class": 20,
+  "review_method": "Five evenly spaced original color frames from each of all 220 clips, plus all 16 prepared grayscale mouth frames for every clip. Additional original frames inspected at each of the 14 v3 rejection points.",
+  "review_limits": "Visual mouth visibility and cropping review, not frame-by-frame playback or independent verification of every spoken word. Recordings have no audio; labels are retained from collection prompts.",
+  "outcome": "All 220 clips readable and usable as collected examples with v4 preprocessing; no label changes and no source files changed.",
+  "background_face_clips": 50,
+  "fallback_detector_clips": 14,
+  "held_box_frames": 0,
+  "split_speakers": {
+    "train": [
+      "charles",
+      "michelle"
+    ],
+    "validation": [
+      "chris"
+    ],
+    "test": [
+      "jason"
+    ]
+  },
+  "split_note": "Speaker-disjoint development split. Jason test clips were previously used in pilot development and are not a pristine final test. No new test scoring performed. Fresh final recordings still needed.",
+  "training_note": "Same temporal-channel CNN as earlier. Early-stop run restored epoch 2 after 27 epochs; extended run of 200 epochs restored the same minimum-validation-loss epoch. Both exported models score 5/55 on Chris validation, 9.1%. Longer training learned training examples but did not generalize. No Edge Impulse training or board deployment."
+}
