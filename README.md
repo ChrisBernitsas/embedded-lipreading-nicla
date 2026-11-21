@@ -21,9 +21,13 @@ or reliable continuous word recognizer yet.
 
 ## Preprocessing map
 
+For Edge Impulse training, see [CSV export instructions](EXPORT_EDGE_IMPULSE.md).
+`export_edge_impulse.py` reads the recorded videos directly and exports complete
+mouth-landmark sequences, with 223 training / 56 testing files by default.
+
 See [PREPROCESSING.md](PREPROCESSING.md) for the current pipeline, collection
-protocol, quality checks and remaining milestones. Further model development and
-Edge Impulse uploads/training are paused while these steps are reviewed.
+protocol, quality checks and remaining milestones. The CSV exporter is available;
+no Edge Impulse training or deployment has been performed for this dataset.
 
 ## Current pilot (November 11)
 
