@@ -1,0 +1,12 @@
+{
+  "input_features": 40960,
+  "parameters": 14104,
+  "training_inputs_checked": 73,
+  "max_forward_pass_difference": 0.0,
+  "note": "Transferred identical local weights only to check flatten/reshape architecture compatibility; this is not an Edge Impulse training run. No reserved-test predictions used in this check.",
+  "studio_import_verified": false,
+  "studio_training_verified": false,
+  "pushed_to_github": false,
+  "upload_split_mode": "98 training / 40 testing; Studio internal validation",
+  "local_benchmark_split": "The earlier 77.5% local test score used the original 73 train / 25 validation / 40 test split."
+}
